@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطوات عربية</title>
+<meta name="claude:search" content="منصة تعليمية عربية لتقوية القراءة والكتابة والإملاء والتعبير للصفوف من الأول إلى السادس الابتدائي. يدخل الطالب باسمه وفصله ويؤدي اختبار تحديد المستوى والتدريبات والقصص والإملاء، وتصل نتائجه إلى لوحة متابعة المعلم مع تقييم الكتابة. واجهة عربية من اليمين لليسار بألوان بنفسجية وصفراء، تشبه منصات التعلم المدرسية ولوحات متابعة الطلاب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141020);--soft:light-dark(#f4f0fb,#1f1930);--line:light-dark(#e4ddf2,#342a4b);
+--ink:light-dark(#1d1530,#f2eefa);--mute:light-dark(#62597a,#b3a9c9);
+--plum:light-dark(#4a2a86,#3a2170);--plum2:light-dark(#6a46b8,#a68be6);--onplum:#fff;
+--sun:#ffc94a;--sunink:#3d2a00;--mint:light-dark(#0f8f6f,#3fd1a8);--mintbg:light-dark(#e2f6ef,#123a30);
+--coral:light-dark(#c8402c,#ff8a75);--coralbg:light-dark(#fde9e5,#3d1c17);--amber:light-dark(#a46a00,#ffcf6b);--amberbg:light-dark(#fff4d9,#3a2c0c);
+--r:18px;--read:"Noto Naskh Arabic","Amiri",serif;--disp:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:20px}
+p{margin:0 0 .8em}a{color:var(--plum2)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* ===== إعداد المنصة =====
+   بعد نشر Code.gs في Google Apps Script، ضع رابط تطبيق الويب بين علامتي التنصيص.
+   إذا تُرك فارغًا تعمل المنصة في وضع التجربة (الحفظ في المتصفح فقط). */
+window.KH_CONFIG = {
+  API_URL: ""
+};
+</script>
+</head>
+<body>
+<style>
+.top{background:var(--plum);color:var(--onplum);position:sticky;top:0;z-index:20}
+.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--sun);color:var(--sunink);display:grid;place-items:center;font:800 26px/1 var(--disp)}
+.brand b{font:800 21px/1 var(--disp);display:block}.brand small{opacity:.75;font-size:12px}
+.nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.nav button{background:none;border:0;color:#fff;opacity:.85;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:500}
+.nav button:hover{background:#ffffff1a;opacity:1}.nav button.on{background:#fff;color:var(--plum);opacity:1;font-weight:700}
+.who{display:flex;align-items:center;gap:8px;background:#ffffff1f;border-radius:999px;padding:4px 4px 4px 12px}
+.who .av{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--sunink);display:grid;place-items:center;font-weight:800}
+.who button{background:none;border:0;color:#fff;cursor:pointer;padding:6px;border-radius:50%;display:grid}
+.bnav{display:none}
+@media(max-width:880px){.nav{display:none}.who .nm{display:none}.top .in{justify-content:space-between}
+.bnav{display:flex;position:fixed;bottom:0;inset-inline:0;background:var(--bg);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.bnav button{flex:1;background:none;border:0;padding:8px 2px 7px;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mute);cursor:pointer;min-height:58px}
+.bnav button.on{color:var(--plum2);font-weight:700}body{padding-bottom:70px}}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:1240px;margin:auto;padding:26px 18px 60px}
+.banner{background:var(--amberbg);color:var(--amber);padding:9px 18px;font-size:14px;text-align:center}
+.banner button{background:none;border:0;text-decoration:underline;color:inherit;cursor:pointer;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:14px;border:0;cursor:pointer;font-weight:700;background:var(--plum);color:#fff;text-decoration:none;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.sun{background:var(--sun);color:var(--sunink)}.btn.ghost{background:var(--soft);color:var(--ink)}.btn.line{background:none;border:2px solid var(--line);color:var(--ink)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px;border-radius:11px}
+.card{background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:22px}
+.soft{background:var(--soft);border-radius:var(--r);padding:22px}
+.grid{display:grid;gap:16px}@media(max-width:600px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3 .tile{padding:14px}.kpi b,.stat b{font-size:26px}}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.mute{color:var(--mute)}.small{font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--soft);color:var(--mute);white-space:nowrap}
+.chip.ok{background:var(--mintbg);color:var(--mint)}.chip.mid{background:var(--amberbg);color:var(--amber)}.chip.low{background:var(--coralbg);color:var(--coral)}.chip.wait{background:var(--soft);color:var(--plum2)}
+label.f{display:grid;gap:6px;font-weight:700;font-size:15px}
+.in-f{width:100%;min-height:50px;border:2px solid var(--line);border-radius:13px;padding:10px 14px;background:var(--bg);font-size:17px}
+.in-f:focus{border-color:var(--plum2);outline:none}
+textarea.in-f{min-height:130px;font:22px/1.9 var(--read);resize:vertical}
+.err{color:var(--coral);font-weight:700;min-height:1.4em}
+.read{font-family:var(--read);font-weight:700}
+.crumbs{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.back{background:none;border:0;color:var(--plum2);cursor:pointer;font-weight:700;display:inline-flex;gap:4px;align-items:center;padding:6px 0}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint);border-radius:9px}
+.stars{color:var(--sun);letter-spacing:2px;font-size:18px}.stars .off{color:var(--line)}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;z-index:50;font-weight:700;max-width:90vw}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:40;padding:16px}
+.modal>div{background:var(--bg);border-radius:20px;padding:24px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:13px;color:var(--mute);font-weight:700}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<div id="banner"></div>
+<header class="top"><div class="in">
+  <button class="brand" id="brand" aria-label="الرئيسية"><span class="logo">خ</span><span><b>خطوات عربية</b><small>نقرأ ونكتب خطوةً خطوة</small></span></button>
+  <nav class="nav" id="nav"></nav>
+  <div id="who"></div>
+</div></header>
+
+<style>
+/* الدخول */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+@media(max-width:880px){.hero{grid-template-columns:1fr}}
+.hero-art{background:var(--plum);border-radius:28px;min-height:420px;position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;padding:28px}
+.hero-art svg{width:100%;max-width:460px;height:auto}
+.hero-art h1{color:#fff;position:absolute;top:26px;inset-inline-start:28px;margin:0;font-size:clamp(30px,4.4vw,46px)}
+.hero-art h1 span{color:var(--sun);display:block}
+.tabs{display:flex;background:var(--soft);border-radius:14px;padding:5px;gap:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;padding:11px;border-radius:10px;cursor:pointer;font-weight:700;color:var(--mute);min-height:46px}
+.tabs button.on{background:var(--bg);color:var(--plum2);box-shadow:0 1px 4px #0002}
+.pin{letter-spacing:12px;text-align:center;font-size:24px;direction:ltr}
+.gsel{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.gsel button{min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font:800 20px var(--disp)}
+.gsel button.on{border-color:var(--plum2);background:var(--plum);color:#fff}
+</style>
+
+<main id="app"><p class="mute">جارٍ التحميل…</p></main>
+<nav class="bnav" id="bnav"></nav>
+
+<style>
+/* الطالب */
+.next{background:var(--plum);color:#fff;border-radius:26px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.next h2{color:#fff}.next .mute{color:#ffffffc0}
+@media(max-width:700px){.next{grid-template-columns:1fr}}
+.ring{width:132px;height:132px;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.ring b{font:800 34px/1 var(--disp)}.ring small{display:block;font-size:12px;opacity:.8;text-align:center}
+.stat b{font:800 32px/1.1 var(--disp);display:block;color:var(--plum2)}.stat span{color:var(--mute);font-size:14px}
+.tile{display:grid;gap:8px;text-align:start;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);border-radius:var(--r);padding:20px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--plum2);transform:translateY(-2px)}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--plum2)}
+.tile b{font:800 19px var(--disp)}
+/* المسار */
+.path{display:grid;gap:12px;position:relative}
+.step{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--bg)}
+.step .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--disp);background:var(--soft);color:var(--plum2);border:3px solid var(--line)}
+.step.ok .n{background:var(--mint);color:#fff;border-color:var(--mint)}.step.mid .n{border-color:var(--sun)}.step.low .n{border-color:var(--coral)}
+.step.cur{border-color:var(--plum2);box-shadow:0 0 0 3px color-mix(in srgb,var(--plum2) 22%,transparent)}
+.step h3{margin:0 0 2px;font-size:18px}
+@media(max-width:600px){.step{grid-template-columns:46px 1fr}.step .n{width:44px;height:44px;font-size:18px}.step .acts{grid-column:1/-1}}
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.gtabs button{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;min-height:44px}
+.gtabs button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+/* التدريب */
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:var(--r);padding:18px 20px;font-size:18px}
+.say{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--plum);color:#fff;display:grid;place-items:center;cursor:pointer}
+.say.on{background:var(--sun);color:var(--sunink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,92px),1fr));gap:10px}
+.cards.wide{--cw:220px}
+.lc{border:2px solid var(--line);background:var(--bg);border-radius:16px;min-height:86px;display:grid;place-items:center;font:700 34px/1.5 var(--read);cursor:pointer;padding:8px 12px;text-align:center;transition:.12s}
+.cards.wide .lc{font-size:25px;justify-items:start;text-align:start}
+.lc:hover{border-color:var(--plum2)}.lc.on{background:var(--sun);border-color:var(--sun);color:var(--sunink)}
+.trace{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px}
+@media(max-width:700px){.trace{grid-template-columns:1fr}}
+.cv{width:100%;height:240px;border:2px dashed var(--line);border-radius:var(--r);touch-action:none;background:var(--bg);display:block}
+/* الأسئلة */
+.quiz{max-width:760px;margin:auto}
+.dots{display:flex;gap:6px;margin:0 0 18px}.dots i{flex:1;height:8px;border-radius:9px;background:var(--soft)}.dots i.ok{background:var(--mint)}.dots i.no{background:var(--coral)}.dots i.cur{background:var(--plum2)}
+.q{font:700 26px/1.7 var(--read);margin:0 0 18px}
+.opts{display:grid;gap:10px}.opts.g{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:14px 18px;min-height:64px;text-align:start;font:700 23px/1.6 var(--read);cursor:pointer;display:flex;gap:12px;align-items:center}
+.opts.g .opt{justify-content:center;font-size:32px}
+.opt:hover:not(:disabled){border-color:var(--plum2)}
+.opt.ok{border-color:var(--mint);background:var(--mintbg)}.opt.no{border-color:var(--coral);background:var(--coralbg)}
+.opt:disabled{cursor:default}
+.fb{border-radius:14px;padding:12px 16px;margin-top:14px;font-weight:700}.fb.ok{background:var(--mintbg);color:var(--mint)}.fb.no{background:var(--coralbg);color:var(--coral)}
+.listen{width:110px;height:110px;border-radius:50%;border:0;background:var(--plum);color:#fff;display:grid;place-items:center;margin:6px auto 20px;cursor:pointer;box-shadow:0 0 0 10px color-mix(in srgb,var(--plum) 14%,transparent)}
+.listen svg{width:46px;height:46px}
+.slots{min-height:72px;border:2px dashed var(--line);border-radius:16px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.wchip{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 16px;font:700 24px/1.6 var(--read);cursor:pointer;min-height:52px}
+.wchip.used{opacity:.3;pointer-events:none}.slots .wchip{background:var(--soft)}
+.syl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.syl span{background:var(--sun);color:var(--sunink);border-radius:12px;padding:4px 16px;font:700 30px/1.6 var(--read)}
+.done{text-align:center;padding:30px 10px}.done .big{font:800 64px/1 var(--disp);color:var(--plum2)}
+.story{font:700 clamp(22px,2.6vw,28px)/2.1 var(--read);background:var(--soft);border-radius:var(--r);padding:24px 26px}
+.story span{cursor:pointer;border-radius:6px}.story span.on{background:var(--sun);color:var(--sunink)}
+.checks label{display:flex;gap:10px;align-items:center;padding:6px 0;font-weight:500}.checks input{width:22px;height:22px;accent-color:var(--plum2)}
+.fbk{border-inline-start:5px solid var(--sun);background:var(--amberbg);border-radius:12px;padding:12px 16px}
+</style>
+
+<style>
+/* المعلم */
+.kpi{border-radius:var(--r);padding:18px 20px;background:var(--soft)}.kpi b{display:block;font:800 36px/1.1 var(--disp)}.kpi span{color:var(--mute);font-size:14px}
+.kpi.main{background:var(--plum);color:#fff}.kpi.main span{color:#ffffffc0}
+.hbar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 52px;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.hbar .bar{height:14px}
+.heat{border-collapse:separate;border-spacing:3px}.heat td,.heat th{border:0;padding:0}.heat th{font-size:12px;padding:4px;white-space:nowrap}
+.heat td.c{width:38px;height:34px;border-radius:8px;text-align:center;font-size:12px;font-weight:700}
+.heat td.nm{white-space:nowrap;padding-inline-end:10px;font-weight:700;font-size:14px}
+.c0{background:var(--soft);color:var(--mute)}.c1{background:var(--coralbg);color:var(--coral)}.c2{background:var(--amberbg);color:var(--amber)}.c3{background:var(--mintbg);color:var(--mint)}
+.rub{display:grid;gap:8px;margin:10px 0}
+.rub .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:8px 12px;cursor:pointer;font-size:14px;font-weight:700;min-height:42px}
+.seg button+button{border-inline-start:2px solid var(--line)}
+.seg button.on[data-v="0"]{background:var(--coral);color:#fff}.seg button.on[data-v="1"]{background:var(--sun);color:var(--sunink)}.seg button.on[data-v="2"]{background:var(--mint);color:#fff}
+.ans{font:700 22px/1.9 var(--read);background:var(--soft);border-radius:12px;padding:12px 16px;white-space:pre-wrap}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.filters .in-f{width:auto;min-height:44px;font-size:15px}
+.ttabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:0 0 22px;overflow-x:auto}
+.ttabs button{border:0;background:none;padding:12px 16px;cursor:pointer;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.ttabs button.on{color:var(--plum2);border-color:var(--plum2)}
+.ttabs .cnt{background:var(--coral);color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-inline-start:4px}
+footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:var(--mute);font-size:14px}
+footer button{background:none;border:0;color:var(--plum2);cursor:pointer;font-weight:700;text-decoration:underline}
+</style>
+<footer>برنامج «خطوات عربية» لتقوية اللغة العربية · الصفوف من الأول إلى السادس الابتدائي · <button id="tlink">دخول المعلم</button></footer>
+
+<script>
+/* ========= محتوى البرنامج (منقول من «خطوات عربية») ========= */
+const alphabet = [..."ابتثجحخدذرزسشصضطظعغفقكلمنهوي"].map(l => l === "ا" ? "أ" : l);
+const vowelLetters = v => alphabet.map(l => l + v);
+function lesson(title, tip, practice, assessment, task, model, criteria, type = "words") {
+  return {title, tip, practice, assessment, task, model, criteria, type};
+}
+const basicCriteria = ["وضوح أشكال الحروف واتجاه الكتابة.","صحة الحروف وترتيبها والحركات المستهدفة."];
+const curriculum = [
+  [
+    lesson("قراءة الحروف بالفتحة","اقرأ صوت الحرف مع الفتحة، مثل «بَ». اسمع الصوت ثم انطقه واكتبه.",vowelLetters("َ"),["مَ","بَ","رَ","سَ"],"اكتب الحروف التي تمليها عليك المعلمة، مع الفتحة.","نَ، تَ",basicCriteria,"letters"),
+    lesson("كلمات ثلاثية بالفتحة","اقرأ من اليمين «كَ ـ تَ ـ بَ»، ثم اجمع الأصوات في «كَتَبَ».",["كَتَبَ","رَسَمَ","فَتَحَ","زَرَعَ"],["جَلَسَ","رَكَبَ","حَمَلَ","سَكَنَ"],"انسخ كلمتين، ثم اكتب كلمة تمليها المعلمة.","كَتَبَ، رَسَمَ",basicCriteria),
+    lesson("قراءة الحروف بالضمة","قارن بين «بَ» و«بُ». صوت الضمة قصير، وتضمّ معه الشفتين.",vowelLetters("ُ"),["نُ","لُ","كُ","سُ"],"اكتب الحروف التي تمليها المعلمة، مع الضمة.","رُ، تُ",basicCriteria,"letters"),
+    lesson("كلمات ثلاثية بالفتحة والضمة","اقرأ كل حرف بحركته. استعمل الفتحة والضمة في كلمات مثل «رُسُم».",["رُسُم","كُتُب","سُبُل","جُدُد"],["رُسُم","سُبُل","كُتُب","جُدُد"],"انسخ كلمتين مع ضبط الحركات، ثم اكتب كلمة من إملاء المعلمة.","رُسُم، كُتُب",basicCriteria),
+    lesson("قراءة الحروف بالكسرة","قارن بين «بَ، بُ، بِ». صوت الكسرة قصير، ثم انتقل إلى الحرف التالي.",vowelLetters("ِ"),["بِ","سِ","فِ","مِ"],"اكتب الحروف التي تمليها المعلمة، مع الكسرة.","نِ، لِ",basicCriteria,"letters"),
+    lesson("كلمات ثلاثية بالحركات الثلاث","اقرأ حركة كل حرف. غيّر الحركة واسمع أثرها، مثل «كَتَبَ» و«كُتِبَ».",["شَرِبَ","لَعِبَ","كُتِبَ","سَمِعَ"],["فَرِحَ","حَفِظَ","فُتِحَ","رَحِمَ"],"انسخ كلمة، ثم اكتب كلمتين من إملاء المعلمة مع حركاتهما.","لَعِبَ، كُتِبَ",basicCriteria),
+    lesson("تقويم شامل للحركات والكلمات الثلاثية","راجِع أصوات الفتحة والضمة والكسرة، ثم اقرأ كلمات جديدة دون نموذج للتهجئة.",["كَتَبَ","رُسُم","شَرِبَ","كُتِبَ"],["حَمَلَ","سُبُل","سَمِعَ","رُسِمَ"],"تُملي المعلمة حرفًا بكل حركة، ثم ثلاث كلمات ثلاثية متنوعة.","نَ، نُ، نِ، رَسَمَ، كُتُب، فُتِحَ",basicCriteria),
+    lesson("المد بالألف","قارن الصوت القصير «بَ» بالصوت الطويل «بَا». ثم اقرأ الكلمة كاملة.",["بَاب","نَار","دَار","مَال"],["سَارَ","قَالَ","نَامَ","عَادَ"],"اكتب مقطعين فيهما مد بالألف، ثم كلمتين تمليهما المعلمة.","بَا، مَا، بَاب، مَال",basicCriteria),
+    lesson("المد بالواو","قارن «نُ» بـ«نُو». الواو المدية تأتي بعد حرف مضموم.",["نُور","فُول","سُور","حُوت"],["تُوت","عُود","دُود","صُوف"],"اكتب مقطعين فيهما مد بالواو، ثم كلمتين تمليهما المعلمة.","نُو، فُو، نُور، فُول",basicCriteria),
+    lesson("المد بالياء","قارن «فِ» بـ«فِي». الياء المدية تأتي بعد حرف مكسور.",["فِيل","دِيك","رِيش","تِين"],["جِيل","دِين","عِيد","مِيل"],"اكتب مقطعين فيهما مد بالياء، ثم كلمتين تمليهما المعلمة.","فِي، رِي، فِيل، رِيش",basicCriteria),
+    lesson("مراجعة المدود الثلاثة","ميّز بين «بَ، بَا» و«نُ، نُو» و«فِ، فِي». اقرأ الكلمات دون إسقاط حرف المد.",["بَاب","نُور","فِيل","تِين"],["عَادَ","حُوت","رِيش","مَال"],"اكتب ثلاث كلمات من إملاء المعلمة، كلمة لكل حرف مد.","بَاب، نُور، فِيل",basicCriteria),
+    lesson("السكون وبناء المقطع","الحرف الساكن يُقرأ مع الحرف المتحرك قبله. في «يَكْتُبُ» نقرأ «يَكْ» ثم «تُ» ثم «بُ».",["يَكْتُبُ","يَلْعَبُ","بِنْت","مَكْتَب"],["يَرْسُمُ","يَفْتَحُ","نَمْل","بَدْر"],"حلّل كلمة إلى مقاطع، ثم اكتب كلمتين فيهما سكون.","يَكْ / تُ / بُ",basicCriteria),
+    lesson("اللام الشمسية والقمرية","في «الْقَمَر» نسمع اللام. في «الشَّمْس» نكتب اللام ويأتي بعدها حرف مشدّد في القراءة.",["الْقَمَر","الْبَاب","الشَّمْس","النُّور"],["الْقَلَم","الْكِتَاب","السَّمَك","التِّين"],"صنّف كلمتين فيهما «الـ» إلى شمسية وقمرية، ثم اكتبهما.","قمرية «الْقَمَر»، شمسية «الشَّمْس»",basicCriteria),
+    lesson("التاء المفتوحة والمربوطة والهاء","في «بِنْت» يبقى صوت التاء عند الوقف. في «زَهْرَة» نسمع هاءً عند الوقف وتاءً عند الوصل. في «وَجْه» يبقى صوت الهاء.",["بِنْت","زَهْرَة","وَجْه","سَلَّة"],["بَيْت","لُعْبَة","مِيَاه","شَجَرَة"],"اكتب كلمة تنتهي بتاء مفتوحة، وكلمة بتاء مربوطة، وكلمة بهاء.","بِنْت، زَهْرَة، وَجْه",basicCriteria)
+  ],
+  [
+    lesson("تقويم البداية وأشكال الحروف","راجع الحركات القصيرة والطويلة، وتعرّف شكل الحرف في أول الكلمة ووسطها وآخرها.",["بَ، بُ، بِ","بَا، بُو، بِي","بَاب، جَبَل، كَلْب","بـ، ـبـ، ـب"],["مَ، مُ، مِ","مَا، مُو، مِي","تِين، كِتَاب، نُور","بـ، ـبـ، ـب"],"اكتب الباء في أول كلمة ووسطها وآخرها، ثم اكتب مقاطع قصيرة وطويلة.","بَاب، جَبَل، كَلْب",basicCriteria,"text"),
+    lesson("السكون وتحليل الكلمة وتركيبها","اجمع الحرف المتحرك مع الساكن بعده في مقطع، ثم صِل المقاطع.",["يَكْ / تُ / بُ","مَكْ / تَب","يَرْ / سُ / مُ"],["يَلْعَبُ","مَدْرَسَة","يَفْتَحُ","دَفْتَر"],"حلّل كلمتين إلى مقاطع صوتية، ثم اجمع مقاطع كلمة.","يَكْ / تُ / بُ = يَكْتُبُ",basicCriteria),
+    lesson("الشدّة","الحرف المشدّد يُنطق مرتين، الأولى ساكنة والثانية متحركة. «عَلَّمَ» تُقرأ «عَلْ ـ لَ ـ مَ».",["مَدَّ","عَلَّمَ","رَتَّبَ","سَلَّمَ"],["شَدَّ","قَصَّ","نَظَّفَ","صَفَّقَ"],"انسخ كلمة فيها شدّة، ثم اكتب كلمتين تمليهما المعلمة.","عَلَّمَ، رَتَّبَ",basicCriteria),
+    lesson("تنوين الضم","عند الوصل نسمع نونًا ساكنة في آخر الاسم مع تنوين الضم، مثل «قَلَمٌ».",["قَلَمٌ","كِتَابٌ","بَابٌ","بِنْتٌ"],["وَلَدٌ","جَمَلٌ","نَهْرٌ","وَرْدٌ"],"اكتب كلمتين مع تنوين الضم.","قَلَمٌ، كِتَابٌ",basicCriteria),
+    lesson("تنوين الفتح","عند الوصل نسمع صوت «ـَنْ». نتدرّب على كلمات مثل «قَلَمًا»، وعلى «زَهْرَةً» دون ألف إضافية.",["قَلَمًا","كِتَابًا","بَابًا","زَهْرَةً"],["وَلَدًا","جَمَلًا","وَرْدَةً","لُعْبَةً"],"اكتب كلمتين مع تنوين الفتح، إحداهما تنتهي بتاء مربوطة.","قَلَمًا، زَهْرَةً",basicCriteria),
+    lesson("تنوين الكسر ومقارنة أنواع التنوين","عند الوصل نسمع صوت «ـِنْ». قارن بين «قَلَمٌ، قَلَمًا، قَلَمٍ».",["قَلَمٍ","كِتَابٍ","بَابٍ","زَهْرَةٍ"],["وَلَدٍ","جَمَلٍ","وَرْدَةٍ","لُعْبَةٍ"],"اكتب كلمة «قلم» بالتنوين بأنواعه الثلاثة.","قَلَمٌ، قَلَمًا، قَلَمٍ",basicCriteria),
+    lesson("همزتا الوصل والقطع في كلمات مألوفة","نتدرّب على النطق والرسم في كلمات شائعة. نصل «وَاسْم» دون نطق همزة الوصل، وننطق همزة القطع في «وَأَكَلَ».",["اسْم","ابْن","أَكَلَ","إِبْرَة"],["اسْتَمَعَ","أَخَذَ","إِلَى","ابْنَة"],"اكتب «اسم» و«أكل»، ثم اقرأهما بعد الواو.","اسْم، أَكَلَ، وَاسْم، وَأَكَلَ",basicCriteria),
+    lesson("قراءة جمل ونص قصير","اقرأ جملة كاملة، وقف عند النقطة، ثم أجب عمّن فعل وماذا حدث.",["ذَهَبَ سامي إِلَى الْحَدِيقَةِ.","رَأَى عُصْفُورًا فَوْقَ شَجَرَةٍ.","رَسَمَ سامي الْعُصْفُورَ فِي دَفْتَرِهِ."],["فَتَحَ عُمَرُ كِتَابًا.","قَرَأَ قِصَّةً عَنْ قِطٍّ صَغِيرٍ.","أَعَادَ عُمَرُ الْكِتَابَ إِلَى الرَّفِّ."],"اكتب مَن قرأ القصة، وعمّ كانت القصة، في جملتين.","قَرَأَ عُمَرُ قِصَّةً عَنْ قِطٍّ صَغِيرٍ.",["قراءة الجمل مع مراعاة النقطة.","ذكر الشخصية وموضوع القصة."],"text"),
+    lesson("ترتيب جملتين وكتابة وصف بسيط","استعمل «أولًا» و«ثمّ» لحدثين، أو اكتب جملة تصف شيئًا تعرفه.",["أَوَّلًا، غَسَلْتُ يَدَيَّ.","ثُمَّ أَكَلْتُ وَجْبَتِي.","حَقِيبَتِي زَرْقَاءُ."],["أَوَّلًا، فَتَحَتْ مَهَا دَفْتَرَهَا.","ثُمَّ رَسَمَتْ زَهْرَةً.","لَوَّنَتْ مَهَا الزَّهْرَةَ."],"اكتب جملتين تصف فيهما ما فعلته مها بالترتيب.","أَوَّلًا، رَسَمَتْ مَهَا زَهْرَةً. ثُمَّ لَوَّنَتْهَا.",["ترتيب الحدثين بصورة صحيحة.","جملتان مفهومتان مع مسافات ونقطة."],"text")
+  ],
+  [
+    lesson("تثبيت المهارات الصوتية والإملائية","راجع المدود والسكون والشدّة والتنوين والتاء والهاء داخل كلمات وجمل.",["مَدْرَسَة","مُعَلِّمٌ","كِتَابًا","مِيَاه"],["حَدِيقَة","يَتَعَلَّمُ","بَابٍ","بَيْت"],"اكتب جملتين تمليهما المعلمة تتضمنان المهارات التي تحتاج مراجعتها.","هَذِهِ مَدْرَسَةٌ. فِيهَا مُعَلِّمٌ.",basicCriteria),
+    lesson("القراءة المتصلة وفهم المعلومات المباشرة","اقرأ النص ثم حدّد الشخصية والمكان وما حدث.",["زَارَتْ لَيْلَى الْمَكْتَبَةَ.","اخْتَارَتْ قِصَّةً عَنِ الْبَحْرِ.","جَلَسَتْ وَقَرَأَتْهَا."],["زَارَ أَحْمَدُ الْحَدِيقَةَ.","شَاهَدَ أَزْهَارًا كَثِيرَةً.","رَسَمَ زَهْرَةً فِي دَفْتَرِهِ."],"اكتب مَن زار الحديقة، وماذا شاهد، وماذا فعل.","زار أحمد الحديقة، وشاهد أزهارًا كثيرة، ثم رسم زهرة.",["تحديد الشخصية والمكان.","ذكر الحدث كما ورد في النص."],"text"),
+    lesson("المعنى من السياق وترتيب الأحداث","استخدم الجمل المحيطة لفهم الكلمة، ورتّب الأحداث بأولًا ثمّ أخيرًا.",["بَذَرَ عُمَرُ حَبَّةً فِي التُّرَابِ.","سَقَى الْحَبَّةَ كُلَّ يَوْمٍ.","نَمَتْ نَبْتَةٌ صَغِيرَةٌ."],["وَضَعَتْ مَهَا بَذْرَةً فِي التُّرَابِ.","سَقَتْهَا بِالْمَاءِ.","ظَهَرَتْ أَوْرَاقٌ خَضْرَاءُ."],"اكتب ثلاثة أحداث بالترتيب، واشرح «بذرة» بكلمات بسيطة.","أولًا وضعت مها بذرة، ثم سقتها، وأخيرًا ظهرت أوراق.",["ترتيب الأحداث الثلاثة.","شرح المعنى بأسلوب مفهوم."],"text"),
+    lesson("كتابة فقرة قصيرة وعلامات الترقيم","اكتب ثلاث جمل حول فكرة واحدة. ضع النقطة في نهاية الجملة وعلامة السؤال عند السؤال.",["أُحِبُّ رُكْنَ الْقِرَاءَةِ.","فِيهِ قِصَصٌ مُلَوَّنَةٌ.","أَقْرَأُ فِيهِ مَعَ أَصْدِقَائِي."],["فِي فَصْلِنَا رَفٌّ لِلْكُتُبِ.","يَضَعُ الطُّلَّابُ عَلَيْهِ قِصَصًا.","نَقْرَأُ الْقِصَصَ وَقْتَ الرَّاحَةِ."],"اكتب ثلاث جمل تصف فيها مكانًا تحبه في المدرسة.","أحب مكتبة المدرسة. فيها كتب متنوعة. أقرأ فيها قصة كل أسبوع.",["ثلاث جمل حول فكرة واحدة.","مسافات وعلامات ترقيم مناسبة."],"text")
+  ],
+  [
+    lesson("الاسم والفعل والحرف","الاسم يسمّي شخصًا أو شيئًا أو مكانًا. الفعل يدل على حدث وزمن. والحرف مثل «في» يربط الكلمات ويكمل المعنى.",["قَلَم","كَتَبَ","فِي","مَدْرَسَة"],["كِتَاب","قَرَأَ","مِنْ","بَيْت"],"صنّف «كتاب، قرأ، من» ثم كوّن جملة مفيدة.","كتاب اسم، قرأ فعل، من حرف. قرأ عمر كتابًا.",["صحة تصنيف الكلمات.","جملة مكتملة المعنى."]),
+    lesson("الاسم من حيث النوع والعدد","قارن المذكر بالمؤنث، ثم المفرد بالمثنى والجمع في أمثلة مألوفة.",["طَالِب، طَالِبَة","قَلَم، قَلَمَان، أَقْلَام","بِنْت، بِنْتَان، بَنَات"],["مُعَلِّم، مُعَلِّمَة","كِتَاب، كِتَابَان، كُتُب","وَلَد، وَلَدَان، أَوْلَاد"],"اكتب مذكرًا ومؤنثه، ثم حوّل «كتاب» إلى مثنى وجمع.","معلم ومعلمة. كتاب، كتابان، كتب.",["تمييز النوع.","التحويل بين المفرد والمثنى والجمع."]),
+    lesson("الفعل الماضي والمضارع والأمر","الماضي لحدث وقع، والمضارع لحدث يحدث أو يتكرر، والأمر لطلب فعل.",["كَتَبَ، يَكْتُبُ، اُكْتُبْ","قَرَأَ، يَقْرَأُ، اِقْرَأْ","رَسَمَ، يَرْسُمُ، اُرْسُمْ"],["فَتَحَ","يَفْتَحُ","اِفْتَحْ"],"اكتب فعل «لعب» في الماضي والمضارع والأمر.","لَعِبَ، يَلْعَبُ، اِلْعَبْ",["تمييز زمن الفعل وصيغته.","كتابة الصيغ الثلاث صحيحة."]),
+    lesson("الجملة الاسمية والفعلية","قارن «الطالب يقرأ» و«يقرأ الطالب». لاحظ الكلمة التي بدأت بها كل جملة.",["الطَّالِبُ يَقْرَأُ.","يَقْرَأُ الطَّالِبُ.","الْحَدِيقَةُ جَمِيلَةٌ."],["السَّمَاءُ صَافِيَةٌ.","رَسَمَتْ مَهَا زَهْرَةً.","الْكِتَابُ جَدِيدٌ."],"اكتب جملة اسمية وجملة فعلية عن المدرسة.","المدرسة جميلة. يقرأ الطلاب في المدرسة.",["التمييز بين بداية الجملتين.","معنى مكتمل في كل جملة."],"text"),
+    lesson("الفعل والفاعل والمفعول به","نحدّد الفعل، ثم نسأل من فعل؟ وماذا وقع عليه الفعل؟ دون الدخول في الإعراب التفصيلي.",["فَتَحَ عُمَرُ الْبَابَ.","رَسَمَتْ مَهَا زَهْرَةً.","كَتَبَ الطَّالِبُ الدَّرْسَ."],["حَمَلَ عُمَرُ الْحَقِيبَةَ.","أَكَلَتْ مَهَا تُفَّاحَةً.","قَرَأَ الطَّالِبُ قِصَّةً."],"حدّد من قرأ وماذا قرأ، ثم اكتب جملة فعلية مشابهة.","قرأ الطالب قصة. الطالب هو الذي قرأ، والقصة ما قرأه.",["تمييز الفعل ومن قام به وما وقع عليه.","تكوين جملة مفهومة."],"text"),
+    lesson("قراءة فقرة وكتابة وصف","اقرأ فقرة عن مكان، ثم اكتب وصفًا واضحًا له مع تفاصيل بسيطة.",["مَكْتَبَتُنَا وَاسِعَةٌ.","فِيهَا رُفُوفٌ وَطَاوِلَاتٌ.","نَقْرَأُ فِيهَا بِهُدُوءٍ."],["حَدِيقَتُنَا جَمِيلَةٌ.","فِيهَا أَشْجَارٌ وَأَزْهَارٌ.","يَجْلِسُ النَّاسُ فِيهَا لِلرَّاحَةِ."],"اكتب فقرة قصيرة تصف الحديقة وتذكر فائدتها.","في الحديقة أشجار وأزهار. يجلس الناس فيها للراحة ويستمتعون بمنظرها.",["ذكر تفاصيل تصف المكان.","ترابط الجمل وصحة الكتابة."],"text")
+  ],
+  [
+    lesson("مراجعة بناء الجملة وأزمنة الفعل","كوّن جملًا صحيحة باستخدام أسماء وأفعال وحروف، وغيّر زمن الفعل مع حفظ المعنى.",["قَرَأَ عُمَرُ فِي الْمَكْتَبَةِ.","يَقْرَأُ عُمَرُ فِي الْمَكْتَبَةِ.","اِقْرَأْ فِي الْمَكْتَبَةِ."],["رَسَمَتْ مَهَا فِي الدَّفْتَرِ.","تَرْسُمُ مَهَا فِي الدَّفْتَرِ.","اُرْسُمْ فِي الدَّفْتَرِ."],"اكتب جملتين عن اللعب، إحداهما بالماضي والأخرى بالمضارع.","لعب عمر في الساحة. يلعب عمر في الساحة.",["صحة زمن الفعل.","تركيب جملتين مفهومتين."],"text"),
+    lesson("الفعل والفاعل والمفعول به","اسأل «ماذا فعل؟» لتعرف الفعل، و«من فعل؟» لتعرف الفاعل، و«ماذا وقع عليه الفعل؟» لتعرف المفعول به.",["كَتَبَ الطَّالِبُ الدَّرْسَ.","رَسَمَتْ مَهَا زَهْرَةً.","قَرَأَ عُمَرُ كِتَابًا."],["فَتَحَ الْوَلَدُ الْبَابَ.","أَكَلَتْ لَيْلَى تُفَّاحَةً.","حَمَلَ الطَّالِبُ الْحَقِيبَةَ."],"حدّد الفعل والفاعل والمفعول به في «فتح الولد الباب»، ثم اكتب جملة مشابهة.","فتح فعل، الولد فاعل، الباب مفعول به. حمل الطالب الحقيبة.",["تحديد مكونات الجملة.","توظيفها في جملة صحيحة."],"text"),
+    lesson("إملاء كلمات شائعة وهمزات أساسية","لاحظ موضع الهمزة في أمثلة مألوفة، ثم اقرأ واكتب الكلمة في جملة.",["أَخَذَ","إِلَى","سَأَلَ","مُؤْمِن"],["أَكَلَ","إِجَابَة","رَأْس","فِئَة"],"اكتب كلمتين تمليهما المعلمة، ثم جملة تستخدم إحداهما.","سأل عمر عن معنى الكلمة.",["رسم الكلمات والهمزة بصورة صحيحة.","استعمال كلمة في جملة مفهومة."]),
+    lesson("الفكرة الرئيسة والتفاصيل","حدّد ما يتحدث عنه النص، ثم اختر تفاصيل تدعم فكرته.",["أَنْشَأَ الطُّلَّابُ رُكْنًا لِلْقِرَاءَةِ.","أَحْضَرَ كُلُّ طَالِبٍ كِتَابًا.","أَصْبَحَ الْجَمِيعُ يَجِدُونَ قِصَصًا لِلْقِرَاءَةِ."],["تَعَاوَنَ الطُّلَّابُ لِتَنْظِيفِ السَّاحَةِ.","جَمَعُوا الْأَوْرَاقَ وَرَتَّبُوا الْمَقَاعِدَ.","صَارَتِ السَّاحَةُ نَظِيفَةً."],"اكتب الفكرة الرئيسة وتفصيلين من النص.","تعاون الطلاب لتنظيف الساحة، فجمعوا الأوراق ورتبوا المقاعد.",["تمييز الفكرة الرئيسة.","ذكر تفصيلين مرتبطين بها."],"text"),
+    lesson("كتابة فقرة مترابطة","ابدأ بفكرة، وأضف تفاصيل، واربط الجمل بواو العطف ثمّ لأنّ حيث يناسب المعنى.",["أُحِبُّ الْقِرَاءَةَ لِأَنَّهَا تُعَلِّمُنِي كَلِمَاتٍ جَدِيدَةً.","أَخْتَارُ قِصَّةً، ثُمَّ أَقْرَؤُهَا وَأُحَدِّثُ صَدِيقِي عَنْهَا."],["أُحِبُّ الرِّيَاضَةَ لِأَنَّهَا تُقَوِّي جِسْمِي.","أَلْعَبُ الْكُرَةَ مَعَ أَصْدِقَائِي بَعْدَ الدِّرَاسَةِ."],"اكتب فقرة عن هواية تحبها، واذكر سبب حبك لها وكيف تمارسها.","أحب الرسم لأنه يساعدني على التعبير. أرسم في دفتري ثم ألوّن رسومي.",["فكرة وتفاصيل مترابطة.","أدوات ربط وترقيم وكتابة واضحة."],"text")
+  ],
+  [
+    lesson("القراءة المستقلة وفهم السبب والنتيجة","اقرأ النص وحدّد المشكلة والحل والنتيجة، مع الاستفادة من كلمات لأنّ لذلك.",["جَفَّتْ نَبْتَةُ الْفَصْلِ لِقِلَّةِ الْمَاءِ.","وَضَعَ الطُّلَّابُ جَدْوَلًا لِسَقْيِهَا.","عَادَتْ أَوْرَاقُهَا خَضْرَاءَ."],["تَأَخَّرَ عُمَرُ لِأَنَّهُ لَمْ يُجَهِّزْ حَقِيبَتَهُ.","صَارَ يُجَهِّزُهَا مَسَاءً.","أَصْبَحَ يَصِلُ فِي الْوَقْتِ."],"اكتب سبب تأخر عمر، والحل الذي اتبعه، والنتيجة.","تأخر عمر لأنه لم يجهز حقيبته، فصار يجهزها مساءً، وأصبح يصل في الوقت.",["فهم السبب والنتيجة.","ربط الإجابات بأدلة من النص."],"text"),
+    lesson("مراجعة القواعد في الكتابة","راجع الاسم والفعل والحرف، والنوع والعدد، وأزمنة الفعل ومكونات الجملة في أمثلة عملية.",["كَتَبَ الطَّالِبُ رِسَالَةً.","كَتَبَتِ الطَّالِبَةُ رِسَالَةً.","الطُّلَّابُ يَكْتُبُونَ."],["قَرَأَ الْوَلَدُ الْقِصَّةَ.","قَرَأَتِ الْبِنْتُ الْقِصَّةَ.","الْأَوْلَادُ يَقْرَؤُونَ."],"اكتب جملة فعلية وحدّد فعلها وفاعلها ومفعولها، ثم اكتب جملة اسمية.","كتب الطالب رسالة. الطالب مجتهد.",["سلامة مكونات الجملة.","صحة استعمال النوع والعدد والفعل."],"text"),
+    lesson("مراجعة الإملاء والتحرير","اقرأ ما كتبت وابحث عن خطأ في حرف أو همزة أو تاء، ثم راجع المسافات وعلامات الترقيم.",["مَدْرَسَة","بَيْت","أَحْمَد","شَاطِئ"],["مَكْتَبَة","وَجْه","إِبْرَة","ضَوْء"],"اكتب جملتين من إملاء المعلمة، ثم راجعهما وصحّح أخطاءك.","ذهب أحمد إلى المكتبة. قرأ قصة عن البحر.",["صحة الحروف والهمزات والتاء والهاء.","مراجعة المسافات وعلامات الترقيم."]),
+    lesson("تلخيص نص قصير","احتفظ بالفكرة الرئيسة والأحداث المهمة، ثم اكتبها بأسلوبك في جمل قليلة.",["جَمَعَ الطُّلَّابُ كُتُبًا لِرُكْنِ الْقِرَاءَةِ.","صَنَّفُوهَا وَكَتَبُوا بَطَاقَاتٍ لِلِاسْتِعَارَةِ.","أَصْبَحَ الطُّلَّابُ يَسْتَعِيرُونَ الْكُتُبَ كُلَّ أُسْبُوعٍ."],["أَنْشَأَ الْفَصْلُ حَدِيقَةً صَغِيرَةً.","زَرَعَ الطُّلَّابُ بُذُورًا وَتَنَاوَبُوا عَلَى سَقْيِهَا.","نَمَتْ أَزْهَارٌ فَزَيَّنُوا بِهَا مَدْخَلَ الْفَصْلِ."],"لخّص النص في جملتين مع المحافظة على أهم الأحداث.","أنشأ الطلاب حديقة واعتنوا ببذورها. نمت أزهار استخدموها لتزيين مدخل الفصل.",["حفظ الفكرة والأحداث الأساسية.","تلخيص مترابط بأسلوب الطالب."],"text"),
+    lesson("كتابة رسالة وفقرة رأي بسيطة","وضّح الغرض من الكتابة. في الرأي اذكر سببًا، وفي الرسالة اذكر المرسَل إليه والطلب بعبارة مهذبة.",["أَرَى أَنَّ رُكْنَ الْقِرَاءَةِ مُفِيدٌ لِأَنَّهُ يُوَفِّرُ كُتُبًا لِلْجَمِيعِ.","أَقْتَرِحُ إِضَافَةَ قِصَصٍ قَصِيرَةٍ."],["أُحِبُّ الْعَمَلَ الْجَمَاعِيَّ.","يُسَاعِدُنَا عَلَى إِنْجَازِ الْمَهَامِّ وَتَبَادُلِ الْأَفْكَارِ.","نَحْتَاجُ إِلَى تَوْزِيعِ الْأَدْوَارِ."],"اكتب رسالة قصيرة لمعلمتك تقترح فيها نشاطًا جماعيًا وتذكر سبب اختيارك.","معلمتي العزيزة، أقترح أن نزرع نبتة في الفصل لنتعلم العناية بها. شكرًا لك.",["غرض واضح وسبب مناسب.","جمل مترابطة وعبارات مهذبة وترقيم."],"text")
+  ]
+];
+
+const grades = [
+  {name:"الأول",
+    focus:["قراءة كلمات فيها مدّ بالألف وفهم جملة قصيرة","تمييز المدّ بالألف في كلمات بسيطة","ترتيب كلمات لتكوين جملة"],
+    title:"سامي والباب",
+    story:"فَتَحَ سامي الْبابَ. رَأى قِطًّا صَغيرًا. وَضَعَ سامي ماءً لِلْقِطِّ.",
+    readingTip:"في كلمة «بَاب» نسمع صوت الباء طويلًا. نقرأ «بَا» ثم نُكمل الكلمة «بَاب».",
+    reading:[["مَنْ فَتَحَ الْبابَ؟",["الْقِطُّ","سامي","أَخُو سامي"],1],["ماذا رَأى سامي؟",["قِطًّا صَغيرًا","عُصْفورًا","كَلْبًا"],0],["ماذا وَضَعَ سامي لِلْقِطِّ؟",["كِتابًا","لُعْبَةً","ماءً"],2]],
+    dictationTip:"الألف تمدّ صوت الحرف المفتوح قبلها. في «مَال» نسمع «مَا» طويلًا.",
+    words:["بَاب","دَار","نَار"],
+    writingTip:"تبدأ الجملة باسم أو فعل، وتعبّر عن معنى كامل. مثال «القِطُّ يَشْرَبُ الْماءَ.»",
+    order:["الْبابَ.","فَتَحَ","سامي"],solution:[1,2,0],
+    writing:"اكتب جملة تخبرنا فيها ماذا رأى سامي.",
+    checks:["ذكرتُ سامي وما رآه.","قرأتُ جملتي وتأكدتُ أنها مفهومة."],
+    sample:"رَأى سامي قِطًّا صَغيرًا.",
+    diagnostic:[["أيّ كلمة فيها مدّ بالألف؟",["أَب","بَاب","بِنْت"],1],["«أَكَلَ عُمَرُ تُفّاحَةً.» ماذا أكل عمر؟",["مَوْزَةً","خُبْزًا","تُفّاحَةً"],2],["أيّ حرف يكمل «دَار»؟ دَـ…ر",["ا","و","ي"],0],["أيّ حرف يكمل «نَامَ»؟ نَـ…مَ",["ي","ا","و"],1],["أيّ جملة مرتّبة؟",["الْقِطُّ يَنامُ.","يَنامُ الْقِطُّ الْبابَ.","الْبابَ الْقِطُّ."],0],["أكمل «شَرِبَ عُمَرُ …».",["في","إِلى","الْماءَ"],2]]
+  },
+  {name:"الثاني",
+    focus:["تحديد الشخصية والمكان وترتيب حدثين","التمييز بين التاء المربوطة والتاء المفتوحة والهاء","كتابة جملتين مرتبتين"],
+    title:"رحلة إلى الحديقة",
+    story:"ذَهَبَتْ مَها مَعَ أُخْتِها إِلى الْحَديقَةِ. شاهَدَتْ فَراشَةً فَوْقَ زَهْرَةٍ. بَعْدَ ذلِكَ رَسَمَتْ الْفَراشَةَ في دَفْتَرِها.",
+    readingTip:"للترتيب أسأل نفسي ماذا حدث أولًا، وماذا حدث بعد ذلك.",
+    reading:[["أين ذهبت مها؟",["إلى المكتبة","إلى الحديقة","إلى السوق"],1],["ماذا شاهدت فوق الزهرة؟",["فراشة","نحلة","عصفورًا"],0],["ماذا فعلت بعد مشاهدة الفراشة؟",["قطفت الزهرة","عادت مباشرة","رسمت الفراشة"],2]],
+    dictationTip:"تُنطق التاء المربوطة تاءً عند الوصل وهاءً عند الوقف، مثل «زَهْرَة». التاء المفتوحة تبقى تاءً، مثل «بِنْت». والهاء تبقى هاءً، مثل «وَجْه».",
+    words:["وَجْه","بِنْت","زَهْرَة"],
+    writingTip:"استخدم «أولًا» و«ثمّ» لربط حدثين بالترتيب.",
+    order:["الفَراشَةَ.","رَسَمَتْ","مَها"],solution:[1,2,0],
+    writing:"اكتب جملتين عمّا فعلَتْه مها. ابدأ بـ«أولًا»، ثم اكتب ما فعلته بعد ذلك.",
+    checks:["ذكرتُ حدثين بالترتيب.","استخدمتُ كلمة تربط بين الحدثين."],
+    sample:"أولًا، شاهدت مها فراشةً فوق زهرة. ثمّ رسمتها في دفترها.",
+    diagnostic:[["«ذهب علي إلى المكتبة ثم استعار كتابًا.» أين ذهب علي؟",["إلى الحديقة","إلى المكتبة","إلى البيت"],1],["ماذا فعل علي بعد أن ذهب إلى المكتبة؟",["استعار كتابًا","خرج إلى الحديقة","رسم شجرة"],0],["أيّ كلمة تنتهي بتاء مربوطة؟",["بِنْت","وَجْه","حَديقَة"],2],["أيّ كلمة تنتهي بتاء مفتوحة؟",["نَبَات","مَدْرَسَة","وَجْه"],0],["أيّ كلمة تساعد على ترتيب حدثين؟",["لأنّ","ثمّ","لكنّ"],1],["أيّ جملة تصف مكانًا؟",["ذهبتُ.","شاهدتُ عصفورًا.","الحديقة واسعة وفيها أشجار عالية."],2]]
+  },
+  {name:"الثالث",
+    focus:["استخراج الفكرة الرئيسة والسبب الصريح","تطبيق تنوين الفتح ومواضع ألفه","كتابة ثلاث جمل حول فكرة واحدة"],
+    title:"كتاب لكل قارئ",
+    story:"لاحظت ليان أن بعض زميلاتها ينسين إحضار كتاب للقراءة. اقترحت إعداد ركن للكتب داخل الفصل. أحضرت كل طالبة كتابًا واحدًا، ورتبت المجموعة الكتب في سلة. صار بإمكان كل طالبة اختيار كتاب عندما تنتهي من واجبها.",
+    readingTip:"الفكرة الرئيسة تجمع أهم ما يدور حوله النص. اسأل نفسك عمّا توضّحه معظم الجمل.",
+    reading:[["لماذا اقترحت ليان إعداد ركن للكتب؟",["لتزيين الجدار","لأن بعض زميلاتها ينسين إحضار كتاب","لحفظ الدفاتر"],1],["ما الفكرة الرئيسة للنص؟",["إنشاء ركن للقراءة بتعاون الطالبات","شراء سلة جديدة","كتابة الواجب في الفصل"],0],["متى تستطيع الطالبة اختيار كتاب؟",["عند وصولها إلى المدرسة","وقت الانصراف فقط","عندما تنتهي من واجبها"],2]],
+    dictationTip:"نضيف ألفًا في كثير من الكلمات المنونة بالفتح مثل «دَفْتَرًا»، ونكتب التنوين دون ألف إضافية بعد التاء المربوطة مثل «قِصَّةً» وبعد الهمزة المسبوقة بألف مثل «مَاءً».",
+    words:["دَفْتَرًا","قِصَّةً","مَاءً"],
+    writingTip:"ابدأ بفكرة واضحة، ثم أضف تفصيلين يرتبطان بها.",
+    order:["للقراءة.","في فصلنا","ركنٌ"],solution:[1,2,0],
+    writing:"كيف تنشئ ركنًا للقراءة في صفك؟ اكتب ثلاث جمل، واذكر ما ستضعه فيه وكيف سيستفيد زملاؤك.",
+    checks:["قدّمتُ فكرة واضحة في الجملة الأولى.","أضفتُ تفصيلين عن الركن وفائدته.","وضعتُ نقطة في نهاية كل جملة."],
+    sample:"سأخصص ركنًا للقراءة في صفّي. سأضع فيه قصصًا قصيرة ومتنوعة. سيختار زملائي قصةً عند الانتهاء من واجباتهم.",
+    diagnostic:[["«زرع الطلاب البذور، ثم سقوها يوميًا حتى نمت.» ما الفكرة الأقرب؟",["عناية الطلاب بالبذور حتى نمت","أوقات الاستراحة","شراء أوعية الزرع"],0],["«ارتدت هند معطفها لأن الجو بارد.» لماذا ارتدت معطفها؟",["لأنها ذهبت للجري","لأن الجو بارد","لأن المعطف جديد"],1],["ما الكتابة الصحيحة عند تنوين «زهرة» بالفتح؟",["زهرتًا","زهرةًا","زهرةً"],2],["ما الكتابة الصحيحة عند تنوين «قلم» بالفتح؟",["قلمًا","قلمً","قلماًا"],0],["أيّ جملة تناسب موضوع «الاهتمام بالنبات»؟",["ترتفع أصوات السيارات في الشارع.","أسقي النبتة بانتظام.","أحب قراءة القصص قبل النوم."],1],["أيّ علامة تختم بها جملة «زرعتُ بذرة في الحديقة»؟",["؟","،","."],2]]
+  },
+  {name:"الرابع",
+    focus:["فهم الفكرة والاستدلال بتفصيل من النص","تمييز همزتي الوصل والقطع","وصف مكان بتفاصيل حسية"],
+    title:"الرفّ الذي عاد إلى الحياة",
+    story:"في زاوية من غرفة الأنشطة رفٌّ خشبيّ لا يكاد ينتبه إليه أحد. اقترح نواف تحويله إلى مكان لتبادل الكتب. أصلح الطلاب الرفّ، ووضعوا عليه بطاقةً توضّح طريقة الإعارة. خلال أسبوع ارتفع عدد الكتب من خمسة إلى عشرين، وأصبح الرفّ محطةً يتوقف عندها الطلاب كل صباح.",
+    readingTip:"الإجابة التي نصل إليها بالاستنتاج تحتاج دليلًا. ابحث عن جملة أو رقم يؤيد ما فهمته.",
+    reading:[["ما المبادرة التي اقترحها نواف؟",["تحويل الرف إلى مكان لتبادل الكتب","نقل الرف إلى المكتب","شراء أثاث جديد"],0],["أيّ دليل يدل على ازدياد مشاركة الطلاب؟",["الرف مصنوع من الخشب","كانت الغرفة في المدرسة","ارتفع عدد الكتب من خمسة إلى عشرين"],2],["ماذا نفهم من توقف الطلاب عند الرف كل صباح؟",["أن البطاقة اختفت","أن الرف أصبح جزءًا من روتينهم","أنهم توقفوا عن القراءة"],1]],
+    dictationTip:"همزة القطع تُنطق في بدء الكلام ووصله، مثل «أَخَذَ». همزة الوصل تُنطق في بدء الكلام وتسقط لفظًا عند وصلها بما قبلها، مثل «اسْتَمَعَ».",
+    words:["أَصْلَحَ","اسْتَمَعَ","إِجابَة"],
+    writingTip:"ابدأ باسم المكان، ثم صف ما تراه وما تسمعه، واختم بانطباعك عنه.",
+    order:["كتبٌ","متنوّعةٌ.","على الرفّ"],solution:[2,0,1],
+    writing:"صف ركن القراءة في فصل تتخيّله، في ثلاث أو أربع جمل. اذكر شيئًا تراه وشيئًا تسمعه وشعورك في المكان.",
+    checks:["سمّيتُ المكان في بداية الوصف.","استخدمتُ تفصيلًا بصريًا وآخر سمعيًا.","ختمتُ بانطباعي عن المكان."],
+    sample:"يقع ركن القراءة قرب نافذة الفصل. أرى على الرف قصصًا بأغلفة ملوّنة، وأسمع حفيف الصفحات حين يقلبها زملائي. أشعر في هذا المكان بالهدوء.",
+    diagnostic:[["«وُضِعت مظلة قرب الملعب فجلس تحتها كثير من الطلاب.» ما الاستنتاج الأقرب؟",["كان الطلاب يبحثون عن ظلّ","المظلة فوق باب المكتبة","الملعب مغلق"],0],["أيّ عبارة تدعم الاستنتاج؟",["قرب الملعب","جلس تحتها كثير من الطلاب","وُضعت مظلة"],1],["أيّ كلمة تبدأ بهمزة قطع؟",["استخرج","الملعب","أكرم"],2],["أيّ كلمة تبدأ بهمزة وصل؟",["إجابة","استمع","أعلن"],1],["أيّ عبارة تصف صوتًا؟",["رائحة الورق","حفيف الصفحات","لون الغلاف"],1],["أيّ جملة أنسب لبدء وصف المكتبة؟",["تقع مكتبتنا قرب الساحة وتمتد الرفوف على جدرانها.","في النهاية عدت إلى الصف.","لهذا يجب أن أتدرّب أكثر."],0]]
+  },
+  {name:"الخامس",
+    focus:["المقارنة بين موقفين وفهم سبب كل موقف","كتابة الهمزة المتوسطة في أمثلة واضحة","تلخيص نص مع الحفاظ على فكرته الرئيسة"],
+    title:"دقائق هادئة",
+    story:"اقترحت سارة تخصيص عشر دقائق من وقت الفسحة للقراءة في المكتبة، لأن بعض الطالبات يحتجن مكانًا هادئًا. رأت هند أن الفسحة فرصة للحركة بعد الجلوس الطويل، واقترحت إبقاء الساحة مفتوحة. بعد النقاش جرّبت المدرسة فتح المكتبة والساحة في الوقت نفسه. أصبح بإمكان كل طالبة أن تختار النشاط المناسب لها.",
+    readingTip:"عند المقارنة أبحث عمّا يريده كل طرف ولماذا، ثم أحدد كيف عالج الحلّ الحاجتين.",
+    reading:[["لماذا اقترحت سارة فتح المكتبة؟",["لتستفيد منها الطالبات الباحثات عن الهدوء","لإغلاق الساحة","لتأخير بداية الحصة التالية"],0],["ما السبب الذي ذكرته هند؟",["صعوبة استعارة الكتب","الحاجة إلى الحركة بعد الجلوس","قصر وقت القراءة في الحصة"],1],["كيف استجابت المدرسة للاقتراحين؟",["قسّمت الطالبات بالتساوي إجبارًا","أغلقت المكتبة وقت الفسحة","أتاحت القراءة والحركة في الوقت نفسه"],2]],
+    dictationTip:"في الأمثلة الآتية نقارن حركة الهمزة المتوسطة بحركة ما قبلها. الكسرة أقوى وتناسبها الياء، ثم الضمة وتناسبها الواو، ثم الفتحة وتناسبها الألف.",
+    words:["فِئَة","مُؤْمِن","مَسْأَلَة"],
+    writingTip:"اذكر الفكرة الرئيسة والنتيجة بأسلوبك. يمكن حذف الأرقام والتفاصيل التي لا تغيّر المعنى.",
+    order:["حلًّا يتيح","القراءةَ والحركةَ.","اختارت المدرسةُ"],solution:[2,0,1],
+    writing:"لخّص قصة «دقائق هادئة» في جملتين أو ثلاث. اذكر الحاجتين والحل الذي اختارته المدرسة.",
+    checks:["ذكرتُ الحاجتين والحل.","استخدمتُ أسلوبي وحذفتُ التفاصيل الثانوية.","ربطتُ الجمل وراجعتُ علامات الترقيم."],
+    sample:"احتاجت بعض الطالبات إلى مكان هادئ للقراءة، وفضّلت أخريات الحركة في الفسحة. أتاح فتح المكتبة والساحة معًا لكل طالبة اختيار ما يناسبها.",
+    diagnostic:[["«اختار فيصل القطار لأنه أسرع، واختار خالد السيارة ليتوقف في الطريق.» بمَ اختلف سبب الاختيار؟",["السرعة مقابل إمكان التوقف","السعر مقابل الراحة","اللون مقابل المسافة"],0],["أيّ خيار يحقق رغبة خالد؟",["القطار الذي لا يتوقف","السيارة التي تتيح له التوقف","السفر من دون وسيلة نقل"],1],["ما الكتابة الصحيحة؟",["مُأْمِن","مُئْمِن","مُؤْمِن"],2],["ما الكتابة الصحيحة؟",["فِئَة","فِؤَة","فِأَة"],0],["ما الذي يمكن حذفه غالبًا عند تلخيص حلّ لمشكلة؟",["المشكلة","لون الورقة التي كُتب عليها الحل","نتيجة الحل"],1],["«أنشأ الفصل ركنًا للقراءة وزادت الاستعارات.» أيّ تلخيص يحافظ على النتيجة؟",["استعار الفصل كتبًا من مكان آخر.","كان الركن في فصل واسع.","ساعد إنشاء ركن القراءة على زيادة الاستعارات."],2]]
+  },
+  {name:"السادس",
+    focus:["تمييز الدليل المباشر من التعليق والاستنتاج","كتابة الهمزة المتطرفة بحسب حركة ما قبلها","كتابة رأي تدعمه حجة ودليل"],
+    title:"هل نجحت مبادرة ترشيد الماء؟",
+    story:"لاحظ فريق البيئة ارتفاع استهلاك الماء عند مغاسل المدرسة، فوضع ملصقات تذكّر بإغلاق الصنبور. سجّل الفريق استهلاك المغاسل في أسبوعين متتاليين. انخفض الاستهلاك من ٤٨٠ لترًا قبل المبادرة إلى ٣٦٠ لترًا بعدها. رأى بعض الطلاب أن الملصقات ساعدت، واقترح الفريق متابعة القياس أسابيع إضافية لمعرفة ما إذا كان التحسّن سيستمر.",
+    readingTip:"الدليل شيء يمكن التحقق منه، مثل قياس أو ملاحظة موثّقة. أمّا الرأي فهو ما يراه شخص. القياس لأسبوعين يبين ما حصل خلالهما.",
+    reading:[["أيّ عبارة تقدّم دليلًا عدديًا على تحسّن الاستهلاك؟",["تغيّر الاستهلاك من ٤٨٠ إلى ٣٦٠ لترًا","رأى بعض الطلاب أن الملصقات ساعدت","اقترح الفريق متابعة القياس"],0],["لماذا اقترح الفريق متابعة القياس؟",["ليغيّر مكان المغاسل","ليعرف إن كان التحسّن سيستمر","ليعدّ عدد الملصقات"],1],["أيّ استنتاج تدعمه نتيجة القياس مباشرة؟",["الملصقات هي السبب الوحيد للتحسّن","سينخفض الاستهلاك طوال السنة","انخفض استهلاك المغاسل بين الأسبوعين المقارنين"],2]],
+    dictationTip:"تُكتب الهمزة المتطرفة بحسب حركة الحرف قبلها. من أمثلتها «مَبْدَأ» بعد فتحة، و«تَكافُؤ» بعد ضمة، و«شاطِئ» بعد كسرة، و«ضَوْء» بعد سكون.",
+    words:["مَبْدَأ","تَكافُؤ","شاطِئ","ضَوْء"],
+    writingTip:"صرّح برأيك، ثم اربطه بحجة ودليل من النص، واختم بإجراء تقترحه.",
+    order:["مدةٌ قصيرةٌ للحكم على الاستمرار.","أؤيدُ متابعةَ القياسِ","لأنّ أسبوعين"],solution:[1,2,0],
+    writing:"هل تؤيد استمرار المبادرة؟ اكتب فقرة قصيرة فيها رأيك، ودليل عددي من النص، واقتراح للمتابعة.",
+    checks:["عبّرتُ عن رأيي بوضوح.","ذكرتُ الدليل العددي بصورة صحيحة.","قدّمتُ اقتراحًا ينسجم مع الرأي وراجعتُ الفقرة."],
+    sample:"أؤيد استمرار المبادرة، فقد انخفض استهلاك المغاسل من ٤٨٠ إلى ٣٦٠ لترًا خلال فترة القياس. وأقترح تسجيل الاستهلاك كل أسبوع لمعرفة ما إذا كان التحسّن سيستمر.",
+    diagnostic:[["أيّ عبارة تصلح دليلًا يمكن التحقق منه؟",["انخفض عدد الأكواب المستخدمة من ٥٠ إلى ٣٠.","أعتقد أن المبادرة جميلة.","أظن أن الجميع يفضلون الفكرة."],0],["ما الاستنتاج الذي تدعمه هذه الأرقام؟",["لن تُستخدم الأكواب مجددًا.","استُخدم عدد أقل من الأكواب في القياس الثاني.","جميع الطلاب غيّروا عاداتهم."],1],["أيّ كلمة كُتبت همزتها المتطرفة بشكل صحيح؟",["شاطِأ","شاطِؤ","شاطِئ"],2],["أيّ كلمة كُتبت بشكل صحيح بعد حرف ساكن؟",["ضَوْء","ضَوْأ","ضَوْؤ"],0],["أيّ جملة توضّح رأيًا مع تعليله؟",["أُعلن عن الحملة يوم الأحد.","أؤيّد استمرار الحملة لأن القياس أظهر انخفاض الاستهلاك.","نُشرت الملصقات على الجدار."],1],["ما أنسب خاتمة لفقرة تقترح ترشيد الماء؟",["أقترح متابعة استهلاك الماء أسبوعيًا لمعرفة أثر المبادرة.","تحتوي المكتبة على رفوف جديدة.","في الصباح حضرت الحصة الأولى."],0]]
+  }
+];
+
+const foundational = [
+  {title:"كلمات من ثلاثة حروف",tip:"ابدأ من اليمين. اقرأ صوت الحرف مع حركته، ثم صِل الأصوات واقرأ الكلمة كاملة.",items:[["كَتَبَ",["كَ","تَ","بَ"],["كَتَبَ","كَتَمَ","رَكَبَ"]],["رَسَمَ",["رَ","سَ","مَ"],["سَمَرَ","رَسَمَ","دَرَسَ"]],["فَتَحَ",["فَ","تَ","حَ"],["سَبَحَ","فَرِحَ","فَتَحَ"]]]},
+  {title:"الفتحة والضمة والكسرة",tip:"اقرأ «بَ» بفتح الفم، و«بُ» بضم الشفتين، و«بِ» بخفض الفك قليلًا. أسمع الحركة قصيرة ثم أنتقل إلى الصوت التالي.",items:[["شَرِبَ",["شَ","رِ","بَ"],["شَرَبَ","شَرِبَ","شُرِبَ"]],["كُتِبَ",["كُ","تِ","بَ"],["كَتَبَ","كَتِبَ","كُتِبَ"]],["لَعِبَ",["لَ","عِ","بَ"],["لَعِبَ","لَعَبَ","لُعِبَ"]]]},
+  {title:"السكون والمقطع الساكن",tip:"الحرف الساكن يُقرأ مع الحرف المتحرك قبله في مقطع واحد. في «مَكْتَب» نقرأ «مَكْ» معًا، ثم نكمل.",items:[["مَكْتَب",["مَكْ","تَبْ"],["مَكْتَب","مَطْعَم","مَلْعَب"]],["يَكْتُبُ",["يَكْ","تُ","بُ"],["يَلْعَبُ","يَكْتُبُ","يَطْلُبُ"]],["بِنْت",["بِنْتْ"],["بَيْت","صَوْت","بِنْت"]]]},
+  {title:"المد بالألف والواو والياء",tip:"نُطيل الصوت مع حرف المد. الألف بعد فتحة «بَا»، والواو بعد ضمة «نُو»، والياء بعد كسرة «فِي».",items:[["بَاب",["بَابْ"],["بَاب","بُوب","بِيب"]],["نُور",["نُورْ"],["نَار","نُور","نِير"]],["فِيل",["فِيلْ"],["فُول","فَال","فِيل"]]]},
+  {title:"اللام الشمسية والقمرية",tip:"في «الْقَمَر» نسمع اللام. في «الشَّمْس» نكتب اللام، ويُقرأ الحرف الذي يليها مشدّدًا.",items:[["الْقَمَر",["أَلْ","قَ","مَرْ"],["الْقَمَر","الشَّمْس","النَّجْم"]],["الشَّمْس",["أَشْ","شَمْسْ"],["الْقَمَر","الشَّمْس","الْبَحْر"]],["النَّجْم",["أَنْ","نَجْمْ"],["الْعِلْم","الْبَحْر","النَّجْم"]]]},
+  {title:"التاء المفتوحة والمربوطة والهاء",tip:"في آخر «بِنْت» نسمع تاءً عند الوقف والوصل. وفي «زَهْرَة» نسمع هاءً عند الوقف وتاءً عند الوصل. في «وَجْه» يبقى صوت الهاء.",items:[["بِنْت",["بِنْتْ"],["بِنْت","زَهْرَة","وَجْه"]],["زَهْرَة",["زَهْ","رَهْ"],["مَدْرَسَة","زَهْرَة","لُعْبَة"]],["وَجْه",["وَجْهْ"],["وَرْد","وَزْن","وَجْه"]]]},
+  {title:"الشدّة",tip:"الحرف المشدّد يُنطق مرتين. الأول ساكن والثاني متحرك. في «مَدَّ» نقرأ «مَدْ» ثم «دَ».",items:[["مَدَّ",["مَدْ","دَ"],["مَدَّ","مَسَّ","مَرَّ"]],["عَلَّمَ",["عَلْ","لَ","مَ"],["عَلِمَ","عَلَّمَ","سَلَّمَ"]],["رَتَّبَ",["رَتْ","تَ","بَ"],["رَسَمَ","كَتَبَ","رَتَّبَ"]]]},
+  {title:"التنوين",tip:"عند الوصل نسمع نونًا ساكنة في آخر الاسم المنوَّن. اقرأ «قَلَمٌ» بصوت «ـُنْ»، و«قَلَمًا» بصوت «ـَنْ»، و«قَلَمٍ» بصوت «ـِنْ».",items:[["قَلَمٌ",["قَ","لَ","مُنْ"],["قَلَمٌ","قَلَمًا","قَلَمٍ"]],["قَلَمًا",["قَ","لَ","مَنْ"],["قَلَمٍ","قَلَمًا","قَلَمٌ"]],["قَلَمٍ",["قَ","لَ","مِنْ"],["قَلَمًا","قَلَمٌ","قَلَمٍ"]]]}
+];
+
+</script>
+<script>
+{
+/* ================= الإعداد ================= */
+const CONFIG = Object.assign({API_URL: "", DEMO_TEACHER_PASSWORD: "1234"}, window.KH_CONFIG || {});
+const DEMO = !CONFIG.API_URL;
+
+/* ================= أدوات ================= */
+const AD = "٠١٢٣٤٥٦٧٨٩";
+const AR = n => String(n).replace(/\d/g, d => AD[d]);
+const toLatin = s => String(s || "").replace(/[٠-٩]/g, d => AD.indexOf(d));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const ss = {
+  get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+};
+const J = x => { if (!x) return {}; if (typeof x === "object") return x; try { return JSON.parse(x); } catch (e) { return {}; } };
+const bare = s => String(s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[.،,؟?!:؛]/g, "").replace(/\s+/g, " ").trim();
+const normCls = s => toLatin(s).replace(/\s+/g, "").toUpperCase();
+const gName = g => "الصف " + grades[g - 1].name;
+const fmtDate = ts => { try { return new Date(ts).toLocaleDateString("ar-u-nu-arab", {day: "numeric", month: "short"}); } catch (e) { return ""; } };
+const pct = a => a && Number(a.max) ? Math.round(Number(a.score) / Number(a.max) * 100) : null;
+const starsOf = p => p == null ? 0 : p >= 90 ? 3 : p >= 70 ? 2 : p >= 40 ? 1 : 0;
+const starHTML = n => `<span class="stars" aria-label="${AR(n)} من ٣ نجوم">${[0,1,2].map(i => i < n ? "★" : '<span class="off">★</span>').join("")}</span>`;
+const latest = list => list.slice().sort((a, b) => String(b.ts).localeCompare(String(a.ts)))[0];
+
+const I = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  path: '<path d="M3 20h5v-5h5v-5h5V5h3"/>',
+  book: '<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/>',
+  pen: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  chart: '<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',
+  speaker: '<path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  out: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20c0-2.8-1.6-4.8-4-5.6"/>',
+  inbox: '<path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 2h6l1-2h5"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  back: '<path d="M9 6l6 6-6 6"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+  refresh: '<path d="M20 5v5h-5M4 19v-5h5M19 10a7.5 7.5 0 0 0-13.5-2.5M5 14a7.5 7.5 0 0 0 13.5 2.5"/>'
+};
+const ic = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2800);
+}
+function modal(html, mount) {
+  const m = document.createElement("div"); m.className = "modal"; m.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`;
+  const close = () => m.remove();
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) close(); });
+  document.body.appendChild(m); mount && mount(m.firstChild, close);
+  return close;
+}
+
+/* ================= الصوت ================= */
+let voice = null, warnedVoice = false;
+const hasTTS = "speechSynthesis" in window;
+function pickVoice() { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /^ar[-_]SA/i.test(v.lang)) || vs.find(v => /^ar/i.test(v.lang)) || null; }
+if (hasTTS) { try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
+function speak(text, btn) {
+  if (!hasTTS) { toast("القراءة الصوتية غير متاحة هنا. اطلب من معلمتك قراءتها."); return Promise.resolve(); }
+  if (!voice && !warnedVoice) { warnedVoice = true; toast("لا يوجد صوت عربي على هذا الجهاز، قد يختلف النطق."); }
+  try { speechSynthesis.cancel(); } catch (e) {}
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice; u.rate = .8;
+    if (btn) btn.classList.add("on");
+    const end = () => { if (btn) btn.classList.remove("on"); res(); };
+    u.onend = end; u.onerror = end;
+    try { speechSynthesis.speak(u); } catch (e) { end(); }
+  });
+}
+async function speakAll(list, btn, each) {
+  for (let k = 0; k < list.length; k++) { if (each) each(k); await speak(list[k], btn); if (btn && !document.body.contains(btn)) break; }
+  if (each) each(-1);
+}
+
+/* ================= الخادم ================= */
+const local = {
+  db() { return store.get("kh_db", {students: [], attempts: []}); },
+  save(d) { store.set("kh_db", d); },
+  key(n, c) { return (String(c).trim() + "|" + String(n).trim().replace(/\s+/g, " ")).toLowerCase(); },
+  teacher(r) { if (r.password !== CONFIG.DEMO_TEACHER_PASSWORD) throw new Error("كلمة مرور المعلم غير صحيحة"); },
+  student(d, r, create) {
+    const name = String(r.name || "").trim().replace(/\s+/g, " "), cls = String(r.cls || "").trim();
+    if (!name || !cls) throw new Error("اكتب الاسم والفصل");
+    if (!/^\d{4}$/.test(String(r.pin || ""))) throw new Error("الرمز السري أربعة أرقام");
+    const key = this.key(name, cls); let st = d.students.find(s => s.key === key);
+    if (st) { if (st.pin !== String(r.pin)) throw new Error("الرمز السري غير صحيح. اطلب المساعدة من معلمتك."); return {st, created: false}; }
+    if (!create) throw new Error("لم نجد هذا الطالب");
+    const now = new Date().toISOString();
+    st = {key, name, cls, grade: Number(r.grade) || 1, pin: String(r.pin), created: now, lastSeen: now}; d.students.push(st);
+    return {st, created: true};
+  },
+  pub(s) { return {key: s.key, name: s.name, cls: s.cls, grade: Number(s.grade), created: s.created, lastSeen: s.lastSeen}; },
+  add(d, st, a, by) {
+    if (d.attempts.some(x => x.id === a.id)) return;
+    d.attempts.push(Object.assign({}, a, {key: st.key, name: st.name, cls: st.cls, grade: Number(a.grade) || st.grade, review: a.review || "", by}));
+  },
+  async call(r) {
+    await new Promise(res => setTimeout(res, 150));
+    const d = this.db();
+    switch (r.action) {
+      case "login": {
+        const {st, created} = this.student(d, r, true);
+        st.lastSeen = new Date().toISOString(); if (r.grade) st.grade = Number(r.grade);
+        this.save(d); return {ok: true, created, student: this.pub(st), attempts: d.attempts.filter(a => a.key === st.key)};
+      }
+      case "submit": { const {st} = this.student(d, r, false); (r.attempts || []).forEach(a => this.add(d, st, a, "student")); st.lastSeen = new Date().toISOString(); this.save(d); return {ok: true}; }
+      case "teacherData": this.teacher(r); return {ok: true, students: d.students.map(s => this.pub(s)), attempts: d.attempts};
+      case "review": { this.teacher(r); const a = d.attempts.find(x => x.id === r.id); if (!a) throw new Error("لم نجد المحاولة"); a.review = JSON.stringify(r.review); this.save(d); return {ok: true}; }
+      case "teacherAdd": { this.teacher(r); const st = d.students.find(s => s.key === r.key); if (!st) throw new Error("لم نجد الطالب"); this.add(d, st, r.attempt, "teacher"); this.save(d); return {ok: true}; }
+      case "resetPin": { this.teacher(r); const st = d.students.find(s => s.key === r.key); if (!st) throw new Error("لم نجد الطالب"); st.pin = String(r.pin); this.save(d); return {ok: true}; }
+      case "deleteAttempt": { this.teacher(r); d.attempts = d.attempts.filter(x => x.id !== r.id); this.save(d); return {ok: true}; }
+    }
+    throw new Error("طلب غير معروف");
+  }
+};
+async function api(req) {
+  if (DEMO) return local.call(req);
+  const res = await fetch(CONFIG.API_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(req)});
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || "حدث خطأ في الاتصال");
+  return j;
+}
+
+/* ================= الحالة ================= */
+const S = {
+  student: store.get("kh_student", null),
+  attempts: store.get("kh_attempts", []),
+  queue: store.get("kh_queue", []),
+  tpass: ss.get("kh_t"),
+  tdata: null, tf: {cls: "", grade: ""}, tsel: null, showDone: false,
+  quiz: null
+};
+function saveLocal() { store.set("kh_student", S.student); store.set("kh_attempts", S.attempts); store.set("kh_queue", S.queue); }
+
+let flushing = false;
+async function flush() {
+  if (flushing || !S.queue.length) return;
+  flushing = true;
+  const groups = {};
+  S.queue.forEach(a => { const w = a._who || {}; const k = JSON.stringify([w.name, w.cls, w.pin]); (groups[k] = groups[k] || {w, list: []}).list.push(a); });
+  for (const {w, list} of Object.values(groups)) {
+    try {
+      await api({action: "submit", name: w.name, cls: w.cls, pin: w.pin, attempts: list.map(a => { const c = Object.assign({}, a); delete c._who; return c; })});
+      const ids = new Set(list.map(a => a.id)); S.queue = S.queue.filter(a => !ids.has(a.id)); saveLocal();
+    } catch (e) { /* يبقى في الطابور ويُعاد لاحقًا */ }
+  }
+  flushing = false;
+}
+window.addEventListener("online", flush);
+setInterval(flush, 30000);
+
+function submit(a) {
+  const att = Object.assign({id: uid(), ts: new Date().toISOString(), grade: S.student.grade, review: ""}, a);
+  S.attempts.push(att); S.queue.push(Object.assign({}, att, {_who: {name: S.student.name, cls: S.student.cls, pin: S.student.pin}})); saveLocal(); flush();
+  return att;
+}
+
+/* ================= حسابات المهارات ================= */
+const skillRef = (g, i) => `g${g}-s${i}`;
+function reviewPct(a) {
+  const r = J(a && a.review); if (!r.scores || !r.scores.length) return null;
+  return Math.round(r.scores.reduce((x, y) => x + Number(y), 0) / (2 * r.scores.length) * 100);
+}
+function skillInfo(atts, g, i) {
+  const ref = skillRef(g, i), list = atts.filter(a => a.ref === ref);
+  if (!list.length) return {st: "none", p: null};
+  const auto = latest(list.filter(a => a.type === "skill")), obs = latest(list.filter(a => a.type === "observation"));
+  const parts = [];
+  if (auto) parts.push(pct(auto));
+  const rp = auto ? reviewPct(auto) : null; if (rp != null) parts.push(rp);
+  if (obs) parts.push(pct(obs));
+  const p = Math.round(avg(parts));
+  return {st: p >= 80 ? "ok" : p >= 50 ? "mid" : "low", p, pending: !!(auto && auto.text && rp == null), auto, obs, tries: list.filter(a => a.type === "skill").length};
+}
+const ST = {ok: ["ok", "أتقن"], mid: ["mid", "يتطوّر"], low: ["low", "يحتاج دعمًا"], none: ["", "لم يبدأ"]};
+const stChip = s => `<span class="chip ${ST[s][0]}">${ST[s][1]}</span>`;
+function refInfo(ref) {
+  let m = String(ref).match(/^g(\d)-s(\d+)$/);
+  if (m) { const g = +m[1], i = +m[2], L = curriculum[g - 1][i]; return {kind: "skill", g, i, title: `المهارة ${AR(i + 1)}: ${L.title}`, short: L.title, task: L.task, model: L.model, criteria: L.criteria, items: L.assessment}; }
+  m = String(ref).match(/^g(\d)-(story|placement|dictation)$/);
+  if (m) { const g = +m[1], G = grades[g - 1]; const t = {story: "قصة «" + G.title + "»", placement: "تحديد المستوى", dictation: "إملاء " + gName(g)}[m[2]]; return {kind: m[2], g, title: t, short: t, task: G.writing, model: G.sample, criteria: G.checks}; }
+  m = String(ref).match(/^f(\d)$/);
+  if (m) { const F = foundational[+m[1]]; return {kind: "challenge", title: "تحدٍّ: " + F.title, short: F.title}; }
+  return {kind: "other", title: ref, short: ref};
+}
+const TYPE_NAMES = {skill: "تقويم مهارة", observation: "رصد المعلمة", placement: "تحديد المستوى", story: "قراءة وقصص", dictation: "إملاء", challenge: "تحدي المهارات"};
+
+/* ================= التوجيه ================= */
+function nav(h) { if (location.hash.slice(1) === h) render(); else location.hash = h; }
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); nav(g.dataset.go); return; }
+  const s = e.target.closest("[data-say]"); if (s) { e.preventDefault(); speak(s.dataset.say, s); }
+});
+window.addEventListener("hashchange", render);
+$("#brand").onclick = () => nav(S.student ? "home" : S.tpass ? "teacher" : "login");
+$("#tlink").onclick = () => nav(S.tpass ? "teacher" : "login-t");
+
+const STUDENT_NAV = [["home", "الرئيسية", "home"], ["path", "مساري", "path"], ["stories", "القصص", "book"], ["dictation", "الإملاء", "pen"], ["challenge", "التحدي", "star"], ["progress", "تقدّمي", "chart"]];
+const TEACHER_NAV = [["teacher", "نظرة عامة", "home"], ["teacher-students", "الطلاب", "users"], ["teacher-reviews", "التقييمات", "inbox"], ["teacher-matrix", "خريطة المهارات", "grid"], ["guide", "الدليل", "help"]];
+const NAV_OWN = {home: "home", path: "path", skill: "path", assess: "path", placement: "path", stories: "stories", story: "stories", dictation: "dictation", dict: "dictation", challenge: "challenge", chal: "challenge", progress: "progress"};
+
+function chrome(cur) {
+  const items = S.student ? STUDENT_NAV : S.tpass ? TEACHER_NAV : [];
+  const pend = S.tdata ? pendingList().length : 0;
+  const label = (n, l) => l + (n === "teacher-reviews" && pend ? ` <span class="cnt">${AR(pend)}</span>` : "");
+  $("#nav").innerHTML = items.map(([h, l]) => `<button data-go="${h}" class="${cur === h ? "on" : ""}">${label(h, l)}</button>`).join("");
+  $("#bnav").innerHTML = items.map(([h, l, i]) => `<button data-go="${h}" class="${cur === h ? "on" : ""}">${ic(i)}<span>${l}</span></button>`).join("");
+  $("#bnav").style.display = items.length ? "" : "none";
+  const who = S.student ? S.student.name : S.tpass ? "المعلم/ة" : "";
+  $("#who").innerHTML = who ? `<div class="who"><span class="nm">${esc(who)}</span><span class="av">${esc(who.trim()[0] || "م")}</span><button id="logout" title="خروج" aria-label="خروج">${ic("out")}</button></div>` : "";
+  const lo = $("#logout"); if (lo) lo.onclick = logout;
+  $("#banner").innerHTML = DEMO ? `<div class="banner">وضع التجربة: البيانات محفوظة في هذا المتصفح فقط. <button data-go="guide">طريقة ربط المنصة بـ Google Sheets</button></div>` : "";
+}
+function logout() {
+  if (S.student) { flush(); S.student = null; S.attempts = []; saveLocal(); }
+  S.tpass = null; S.tdata = null; ss.del("kh_t"); nav("login");
+}
+
+function render() {
+  const raw = location.hash.slice(1) || "";
+  const parts = raw.split("-"), v = parts[0], args = parts.slice(1).map(Number);
+  const app = $("#app");
+  let out;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (v === "guide") { chrome("guide"); out = vGuide(); }
+  else if (v === "login") { if (S.student && parts[1] !== "t") return nav("home"); chrome(""); out = vLogin(parts[1] === "t"); }
+  else if (v === "teacher") {
+    if (!S.tpass) return nav("login-t");
+    const sub = parts[1] || "";
+    chrome(sub ? "teacher-" + sub : "teacher");
+    if (!S.tdata) { app.innerHTML = `<p class="mute">جارٍ تحميل بيانات الطلاب…</p>`; loadT().then(ok => ok && render()); return; }
+    out = ({"": tHome, students: tStudents, student: tStudent, reviews: tReviews, matrix: tMatrix})[sub]?.() || tHome();
+  } else {
+    if (!S.student) return nav(S.tpass ? "teacher" : "login");
+    const R = {home: vHome, path: vPath, skill: vSkill, assess: vAssess, placement: vPlacement, stories: vStories, story: vStory, dictation: vDict, dict: vDictG, challenge: vChal, chal: vChalSet, progress: vProgress};
+    const fn = R[v] || vHome;
+    chrome(NAV_OWN[v] || "home");
+    out = fn(...args);
+    flush();
+  }
+  if (typeof out === "string") out = {html: out};
+  app.innerHTML = out.html;
+  if (out.mount) out.mount(app);
+  window.scrollTo(0, 0);
+}
+
+/* ================= الدخول ================= */
+const ART = `<svg viewBox="0 0 460 330" aria-hidden="true">
+<ellipse cx="230" cy="304" rx="175" ry="14" fill="#00000033"/>
+<path d="M230 128C188 106 118 102 66 114V288c52-12 122-8 164 14z" fill="#fff"/>
+<path d="M230 128c42-22 112-26 164-14V288c-52-12-122-8-164 14z" fill="#efe8ff"/>
+<path d="M230 128v174" stroke="#cdbdf0" stroke-width="3"/>
+<g stroke="#d9ccf5" stroke-width="5" stroke-linecap="round"><path d="M96 160c36-6 76-4 108 6M96 190c36-6 76-4 108 6M96 220c36-6 76-4 108 6M96 250c24-4 50-3 70 2"/><path d="M256 166c32-10 72-12 108-6M256 196c32-10 72-12 108-6M256 226c32-10 72-12 108-6M294 254c20-5 46-6 70-2"/></g>
+<g transform="translate(92 32) rotate(-10)"><rect width="78" height="78" rx="20" fill="#ffc94a"/><text x="39" y="57" text-anchor="middle" font-size="46" font-weight="700" font-family="Noto Naskh Arabic,serif" fill="#3d2a00">أ</text></g>
+<g transform="translate(192 8) rotate(5)"><rect width="78" height="78" rx="20" fill="#3fd1a8"/><text x="39" y="54" text-anchor="middle" font-size="46" font-weight="700" font-family="Noto Naskh Arabic,serif" fill="#073b2f">ب</text></g>
+<g transform="translate(296 40) rotate(12)"><rect width="78" height="78" rx="20" fill="#ff8a75"/><text x="39" y="54" text-anchor="middle" font-size="46" font-weight="700" font-family="Noto Naskh Arabic,serif" fill="#4a120a">ت</text></g>
+<g fill="#ffc94a"><path d="M40 70l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M414 150l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M396 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".7"/></g>
+<g transform="translate(330 214) rotate(-38)"><rect width="104" height="18" rx="4" fill="#ffc94a"/><rect x="88" width="16" height="18" fill="#ff8a75"/><path d="M0 0L-18 9 0 18z" fill="#f3d9a0"/><path d="M-12 6-18 9-12 12z" fill="#3d2a00"/></g>
+</svg>`;
+
+function vLogin(teacherTab) {
+  let grade = 1, tab = teacherTab ? "t" : "s";
+  const html = `<div class="hero">
+  <div>
+    <h1>نقرأ ونكتب خطوةً خطوة</h1>
+    <p class="mute" style="font-size:18px">قصص وتمارين في القراءة والإملاء والتعبير للصفوف من الأول إلى السادس الابتدائي، ونتائجك تصل إلى معلمتك.</p>
+    <div class="card" style="margin-top:18px">
+      <div class="tabs" role="tablist"><button id="tbS">أنا طالب</button><button id="tbT">أنا معلم</button></div>
+      <form id="fS" class="grid" style="gap:14px" autocomplete="off">
+        <label class="f">اسمي<input class="in-f" id="nm" required placeholder="الاسم الأول واسم العائلة"></label>
+        <div class="grid g2" style="gap:14px">
+          <label class="f">فصلي<input class="in-f" id="cl" required placeholder="مثال: ٣أ"></label>
+          <label class="f">رمزي السري<input class="in-f pin" id="pn" required inputmode="numeric" maxlength="4" type="password" placeholder="••••"></label>
+        </div>
+        <div class="f"><span>صفّي</span><div class="gsel" id="gs">${grades.map((g, k) => `<button type="button" data-g="${k + 1}" aria-label="${gName(k + 1)}">${AR(k + 1)}</button>`).join("")}</div></div>
+        <p class="small mute" style="margin:0">أول مرة؟ اختر رمزًا من أربعة أرقام واحفظه، ستدخل به كل مرة.</p>
+        <div class="err" id="er"></div>
+        <button class="btn sun" id="go" style="font-size:18px">ابدأ التعلّم</button>
+      </form>
+      <form id="fT" class="grid" style="gap:14px;display:none">
+        <label class="f">كلمة مرور المعلم<input class="in-f" id="tp" type="password" required></label>
+        ${DEMO ? `<p class="small mute" style="margin:0">في وضع التجربة كلمة المرور: ${CONFIG.DEMO_TEACHER_PASSWORD}</p>` : ""}
+        <div class="err" id="ert"></div>
+        <button class="btn">دخول لوحة المعلم</button>
+      </form>
+    </div>
+  </div>
+  <div class="hero-art">${ART}</div>
+</div>`;
+  return {html, mount(el) {
+    const setTab = t => { tab = t; $("#tbS").className = t === "s" ? "on" : ""; $("#tbT").className = t === "t" ? "on" : ""; $("#fS").style.display = t === "s" ? "" : "none"; $("#fT").style.display = t === "t" ? "" : "none"; };
+    const setG = g => { grade = g; el.querySelectorAll("#gs button").forEach(b => b.classList.toggle("on", +b.dataset.g === g)); };
+    $("#tbS").onclick = () => setTab("s"); $("#tbT").onclick = () => setTab("t"); setTab(tab);
+    const last = store.get("kh_last", null); if (last) { $("#nm").value = last.name; $("#cl").value = AR(last.cls); setG(last.grade); } else setG(1);
+    el.querySelectorAll("#gs button").forEach(b => b.onclick = () => setG(+b.dataset.g));
+    $("#fS").onsubmit = async e => {
+      e.preventDefault();
+      const name = $("#nm").value.trim(), cls = normCls($("#cl").value), pin = toLatin($("#pn").value).trim();
+      if (!/^\d{4}$/.test(pin)) { $("#er").textContent = "الرمز السري أربعة أرقام."; return; }
+      $("#go").disabled = true; $("#er").textContent = "";
+      try {
+        const r = await api({action: "login", name, cls, pin, grade});
+        S.student = Object.assign({}, r.student, {pin, grade});
+        const ids = new Set((r.attempts || []).map(a => a.id));
+        S.attempts = (r.attempts || []).concat(S.queue.filter(a => a._who && a._who.name === name && a._who.cls === cls && !ids.has(a.id)).map(a => { const c = Object.assign({}, a); delete c._who; return c; }));
+        saveLocal(); store.set("kh_last", {name, cls, grade});
+        toast(r.created ? `أهلًا ${name}! أنشأنا حسابك.` : `أهلًا بعودتك يا ${name}`);
+        nav("home");
+      } catch (err) { $("#er").textContent = err.message === "Failed to fetch" ? "تعذّر الاتصال. تأكد من الإنترنت." : err.message; $("#go").disabled = false; }
+    };
+    $("#fT").onsubmit = async e => {
+      e.preventDefault(); const p = $("#tp").value;
+      try { const r = await api({action: "teacherData", password: p}); if (S.student) { S.student = null; S.attempts = []; saveLocal(); } S.tpass = p; ss.set("kh_t", p); S.tdata = r; nav("teacher"); }
+      catch (err) { $("#ert").textContent = err.message; }
+    };
+  }};
+}
+
+/* ================= الطالب: الرئيسية ================= */
+function myInfos(g) { return curriculum[g - 1].map((_, i) => skillInfo(S.attempts, g, i)); }
+function nextSkill(g) { const inf = myInfos(g); const k = inf.findIndex(x => x.st !== "ok"); return k < 0 ? null : k; }
+function ring(p, size = 132, c = "#ffc94a", t = "#ffffff30") {
+  const r = 52, C = 2 * Math.PI * r;
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}"><circle cx="60" cy="60" r="${r}" fill="none" stroke="${t}" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * p / 100} ${C}" ${p ? "" : 'opacity="0"'}/></svg>`;
+}
+function vHome() {
+  const st = S.student, g = st.grade, L = curriculum[g - 1], inf = myInfos(g);
+  const mastered = inf.filter(x => x.st === "ok").length, P = Math.round(mastered / L.length * 100);
+  const placed = S.attempts.some(a => a.type === "placement" && a.ref === `g${g}-placement`);
+  const nk = nextSkill(g);
+  const stars = S.attempts.reduce((s, a) => s + starsOf(pct(a)), 0);
+  const notes = S.attempts.filter(a => J(a.review).note).sort((a, b) => String(J(b.review).at).localeCompare(String(J(a.review).at)));
+  const pend = S.attempts.filter(a => a.text && reviewPct(a) == null).length;
+  let nextHTML;
+  if (!placed) nextHTML = `<p class="mute" style="margin:0">خطوتك الأولى</p><h2>اختبار تحديد المستوى</h2><p class="mute">ستة أسئلة قصيرة تعرف بها معلمتك من أين تبدأ.</p><button class="btn sun" data-go="placement-${g}">ابدأ الاختبار</button>`;
+  else if (nk == null) nextHTML = `<p class="mute" style="margin:0">رائع!</p><h2>أتقنت كل مهارات ${gName(g)}</h2><p class="mute">جرّب القصص والإملاء، أو تحدّ نفسك في مهارات الصف التالي.</p><button class="btn sun" data-go="${g < 6 ? "path-" + (g + 1) : "stories"}">${g < 6 ? "مهارات الصف التالي" : "القصص"}</button>`;
+  else nextHTML = `<p class="mute" style="margin:0">خطوتك التالية · المهارة ${AR(nk + 1)}</p><h2>${esc(L[nk].title)}</h2><p class="mute">${esc(L[nk].tip)}</p><button class="btn sun" data-go="skill-${g}-${nk}">${inf[nk].st === "none" ? "ابدأ التدريب" : "أكمل التدريب"}</button>`;
+  const tiles = [
+    ["placement-" + g, "target", "تحديد المستوى", placed ? "أعِد الاختبار متى شئت" : "ابدأ من هنا"],
+    ["path-" + g, "path", "مساري", `${AR(mastered)} من ${AR(L.length)} مهارة`],
+    ["stories", "book", "القراءة والقصص", "اقرأ وأجب واكتب"],
+    ["dictation", "pen", "الإملاء", "اسمع واكتب"],
+    ["challenge", "star", "تحدي المهارات", "اقرأ المقاطع واختر الكلمة"],
+    ["progress", "chart", "تقدّمي", "نتائجي وملاحظات معلمتي"]
+  ];
+  return `<p class="mute" style="margin:0">${gName(g)} · فصل ${esc(AR(st.cls))}</p>
+<h1>أهلًا، ${esc(st.name.split(" ")[0])}</h1>
+<section class="next" style="margin:18px 0 22px"><div>${nextHTML}</div>
+<div class="ring">${ring(P)}<div><b>${AR(P)}٪</b><small>من مهارات صفّك</small></div></div></section>
+${notes.length ? `<div class="fbk" style="margin-bottom:22px"><b>ملاحظة من معلمتك على «${esc(refInfo(notes[0].ref).short)}»:</b> ${esc(J(notes[0].review).note)}</div>` : ""}
+<div class="grid g4" style="margin-bottom:26px">
+  <div class="card stat"><b>${AR(stars)} ★</b><span>نجومي</span></div>
+  <div class="card stat"><b>${AR(mastered)}</b><span>مهارات أتقنتها</span></div>
+  <div class="card stat"><b>${AR(S.attempts.length)}</b><span>نشاطات أنجزتها</span></div>
+  <div class="card stat"><b>${AR(pend)}</b><span>كتابات تراجعها معلمتي</span></div>
+</div>
+<h2>ماذا نتعلم اليوم؟</h2>
+<div class="grid g3">${tiles.map(([h, i, t, d]) => `<button class="tile" data-go="${h}"><span class="ic">${ic(i)}</span><b>${t}</b><span class="mute small">${d}</span></button>`).join("")}</div>
+${S.queue.filter(a => a._who && a._who.name === st.name).length ? `<p class="small mute" style="margin-top:18px">${AR(S.queue.filter(a => a._who && a._who.name === st.name).length)} نتيجة بانتظار الإرسال، ستُرسل تلقائيًا عند الاتصال.</p>` : ""}`;
+}
+
+/* ================= المسار ================= */
+function gtabs(cur, base) { return `<div class="gtabs">${grades.map((g, k) => `<button data-go="${base}-${k + 1}" class="${cur === k + 1 ? "on" : ""}">${gName(k + 1)}</button>`).join("")}</div>`; }
+function vPath(g) {
+  g = g || S.student.grade; const L = curriculum[g - 1], inf = myInfos(g), nk = inf.findIndex(x => x.st !== "ok");
+  const pl = latest(S.attempts.filter(a => a.type === "placement" && a.ref === `g${g}-placement`));
+  return `<h1>مساري في القراءة والكتابة</h1>
+<p class="mute">ابدأ من المهارة المناسبة. كل مهارة فيها قراءة واستماع وتتبّع، ثم تقويم تصل نتيجته إلى معلمتك.</p>
+${gtabs(g, "path")}
+<div class="soft row" style="margin-bottom:18px"><span class="ic">${ic("target")}</span><div class="sp"><b>تحديد المستوى · ${gName(g)}</b><div class="small mute">${pl ? `نتيجتك الأخيرة ${AR(pl.score)} من ${AR(pl.max)}` : "لم تؤدِّه بعد"}</div></div><button class="btn sm" data-go="placement-${g}">${pl ? "أعِد" : "ابدأ"}</button></div>
+<div class="path">${L.map((l, i) => { const x = inf[i]; return `<div class="step ${x.st} ${i === nk ? "cur" : ""}">
+  <span class="n">${x.st === "ok" ? ic("check") : AR(i + 1)}</span>
+  <div><h3>${esc(l.title)}</h3><div class="row small" style="gap:8px">${stChip(x.st)}${x.p != null ? `<span class="mute">${AR(x.p)}٪</span>` : ""}${x.pending ? `<span class="chip wait">كتابتك عند المعلمة</span>` : ""}</div></div>
+  <div class="row acts"><button class="btn sm ${i === nk ? "" : "ghost"}" data-go="skill-${g}-${i}">تدرّب</button><button class="btn sm line" data-go="assess-${g}-${i}">التقويم</button></div>
+</div>`; }).join("")}</div>`;
+}
+
+/* ================= المهارة: التدريب ================= */
+function traceBox(items, kind) {
+  return `<div class="trace"><canvas class="cv" id="cv" aria-label="مساحة التتبّع"></canvas>
+<div class="grid" style="align-content:start;gap:10px"><p class="small mute" style="margin:0">اختر ${kind === "letters" ? "حرفًا" : "كلمة"} ثم تتبّع شكلها بإصبعك أو بالفأرة من اليمين إلى اليسار.</p>
+<div class="row" id="tpick" style="gap:6px">${items.slice(0, kind === "letters" ? 28 : 6).map((t, k) => `<button class="wchip" style="font-size:20px;min-height:44px;padding:2px 10px" data-t="${k}">${esc(t.split("،")[0].split("/")[0].trim())}</button>`).join("")}</div>
+<button class="btn ghost sm" id="clr">امسح مساحة التتبّع</button></div></div>`;
+}
+function mountTrace(el, items) {
+  const cv = el.querySelector("#cv"); if (!cv) return;
+  const ctx = cv.getContext("2d"); let text = items[0].split("،")[0].split("/")[0].trim(), drawing = false, last = null;
+  const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+  function guide() {
+    const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, r.width, r.height);
+    const fs = Math.min(r.height * .62, r.width / Math.max(1.4, text.length * .62));
+    ctx.font = `700 ${fs}px "Noto Naskh Arabic", serif`; ctx.direction = "rtl"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = dark() ? "rgba(200,180,255,.16)" : "rgba(74,42,134,.12)"; ctx.fillText(text, r.width / 2, r.height * .55);
+  }
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.onpointerdown = e => { drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { if (!drawing) return; const p = pos(e); ctx.strokeStyle = dark() ? "#b9a2f2" : "#6a46b8"; ctx.lineWidth = 9; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; };
+  cv.onpointerup = cv.onpointercancel = () => { drawing = false; };
+  el.querySelector("#clr").onclick = guide;
+  el.querySelectorAll("#tpick button").forEach(b => b.onclick = () => { text = b.textContent; el.querySelectorAll("#tpick button").forEach(x => x.style.borderColor = ""); b.style.borderColor = "var(--plum2)"; guide(); speak(items[+b.dataset.t]); });
+  const ro = new ResizeObserver(guide); ro.observe(cv);
+  if (document.fonts) document.fonts.ready.then(guide);
+}
+function vSkill(g, i) {
+  const L = curriculum[g - 1]?.[i]; if (!L) return vPath(g);
+  const wide = L.type !== "letters" && L.practice.some(t => t.length > 8);
+  const x = skillInfo(S.attempts, g, i);
+  return {html: `<div class="crumbs"><button class="back" data-go="path-${g}">${ic("back")} مهارات ${gName(g)}</button></div>
+<p class="mute" style="margin:0">المهارة ${AR(i + 1)} · ${gName(g)}</p>
+<div class="row"><h1 class="sp">${esc(L.title)}</h1>${stChip(x.st)}</div>
+<div class="tip" style="margin:10px 0 26px"><button class="say" data-say="${esc(L.tip)}" aria-label="استمع إلى الشرح">${ic("speaker")}</button><p style="margin:0">${esc(L.tip)}</p></div>
+<section style="margin-bottom:30px"><div class="row" style="margin-bottom:12px"><h2 class="sp" style="margin:0">نقرأ ونتدرّب</h2><button class="btn ghost sm" id="all">${ic("speaker")} استمع إلى الكل</button></div>
+<p class="mute small">اضغط على البطاقة لتسمعها، ثم انطقها بصوتك.</p>
+<div class="cards ${wide ? "wide" : ""}" id="cards">${L.practice.map(t => `<button class="lc" data-say="${esc(t)}">${esc(t)}</button>`).join("")}</div></section>
+<section style="margin-bottom:30px"><h2>تتبّع ثم اكتب</h2>${traceBox(L.practice, L.type)}</section>
+<section class="soft" style="margin-bottom:30px"><h3>تطبيق الكتابة</h3><p>${esc(L.task)}</p>
+<details><summary style="cursor:pointer;font-weight:700;color:var(--plum2)">أظهر النموذج للمراجعة</summary><p class="read" style="font-size:26px;margin:10px 0 0">${esc(L.model)}</p></details></section>
+<div class="next"><div><h2>جاهز للتقويم؟</h2><p class="mute">اسمع واختر الإجابة، ثم اكتب. تصل نتيجتك إلى معلمتك.</p></div><button class="btn sun" data-go="assess-${g}-${i}">ابدأ التقويم</button></div>`,
+  mount(el) {
+    const cards = [...el.querySelectorAll("#cards .lc")];
+    el.querySelector("#all").onclick = e => speakAll(L.practice, e.currentTarget, k => cards.forEach((c, j) => c.classList.toggle("on", j === k)));
+    mountTrace(el, L.practice);
+  }};
+}
+
+/* ================= مكوّن الأسئلة ================= */
+function runQuiz(el, qs, done, o = {}) {
+  let i = 0; const res = [];
+  function show() {
+    const Q = qs[i];
+    el.innerHTML = `<div class="dots">${qs.map((_, k) => `<i class="${k < i ? (res[k].ok ? "ok" : "no") : k === i ? "cur" : ""}"></i>`).join("")}</div>
+${Q.say ? `<button class="listen" id="lsn" aria-label="استمع">${ic("speaker")}</button><p class="mute" style="text-align:center;margin-top:-8px">${esc(Q.hint || "اسمع ثم اختر ما سمعته")}</p>` : ""}
+${Q.syl ? `<div class="syl">${Q.syl.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
+${Q.q ? `<p class="q">${esc(Q.q)}</p>` : ""}
+<div class="opts ${o.grid ? "g" : ""}">${Q.opts.map((t, k) => `<button class="opt" data-k="${k}">${esc(t)}</button>`).join("")}</div><div id="qfb"></div>`;
+    if (Q.say) { const b = el.querySelector("#lsn"); b.onclick = () => speak(Q.say, b); speak(Q.say, b); }
+    el.querySelectorAll(".opt").forEach(b => b.onclick = () => pick(+b.dataset.k));
+  }
+  function pick(k) {
+    const Q = qs[i], ok = k === Q.ans;
+    res.push({q: Q.q || Q.say, pick: Q.opts[k], ans: Q.opts[Q.ans], ok});
+    el.querySelectorAll(".opt").forEach((b, j) => { b.disabled = true; if (j === Q.ans) b.classList.add("ok"); else if (j === k) b.classList.add("no"); });
+    const last = i === qs.length - 1;
+    el.querySelector("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "no"}">${ok ? ["أحسنت!", "ممتاز!", "إجابة صحيحة!"][i % 3] : `الإجابة الصحيحة: <span class="read">${esc(Q.opts[Q.ans])}</span>`}</div><div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn" id="nx">${last ? "التالي" : "السؤال التالي"}</button></div>`;
+    el.querySelector("#nx").onclick = () => { i++; if (i < qs.length) show(); else done(res); };
+    el.querySelector("#nx").focus();
+  }
+  show();
+}
+function writeStep(el, {task, tip, checks, onDone, paperOk = true}) {
+  el.innerHTML = `<h2>الكتابة</h2>${tip ? `<div class="tip" style="margin-bottom:14px;font-size:16px"><button class="say" data-say="${esc(tip)}" aria-label="استمع">${ic("speaker")}</button><p style="margin:0">${esc(tip)}</p></div>` : ""}
+<p style="font-size:18px;font-weight:700">${esc(task)}</p>
+<textarea class="in-f" id="wt" placeholder="اكتب هنا…" dir="rtl"></textarea>
+${checks ? `<div class="checks" style="margin-top:10px"><p class="small mute" style="margin:0">قبل الإرسال، راجع كتابتك:</p>${checks.map((c, k) => `<label><input type="checkbox" data-c="${k}"> ${esc(c)}</label>`).join("")}</div>` : ""}
+<p class="small mute">ستقرأ معلمتك كتابتك وتقيّمها.</p>
+<div class="row"><button class="btn sun" id="ws">أرسل كتابتي</button>${paperOk ? `<button class="btn line" id="wp">كتبتُ في الدفتر</button>` : ""}</div><div class="err" id="we"></div>`;
+  el.querySelector("#ws").onclick = () => {
+    const t = el.querySelector("#wt").value.trim();
+    if (t.length < 2) { el.querySelector("#we").textContent = "اكتب إجابتك أولًا."; return; }
+    onDone(t, [...el.querySelectorAll("[data-c]")].map(c => c.checked));
+  };
+  const wp = el.querySelector("#wp"); if (wp) wp.onclick = () => onDone("", [], true);
+}
+function resultBox({score, max, title, model, again, next, extra = ""}) {
+  const p = Math.round(score / max * 100), s = starsOf(p);
+  const msg = p >= 90 ? "عمل رائع!" : p >= 70 ? "أحسنت، أنت تتقدّم!" : p >= 40 ? "بداية جيدة، تدرّب مرة أخرى." : "لا بأس، التدريب يصنع الفرق.";
+  return `<div class="done"><div style="font-size:44px">${starHTML(s)}</div><div class="big">${AR(score)} / ${AR(max)}</div><h2 style="margin-top:12px">${msg}</h2><p class="mute">${esc(title)} · أُرسلت النتيجة إلى معلمتك</p>
+${model ? `<div class="soft" style="text-align:start;margin:18px 0"><b>نموذج للمقارنة:</b><p class="read" style="font-size:24px;margin:6px 0 0">${esc(model)}</p></div>` : ""}${extra}
+<div class="row" style="justify-content:center;margin-top:18px">${next || ""}${again ? `<button class="btn ghost" data-go="${again}">أعِد المحاولة</button>` : ""}</div></div>`;
+}
+
+/* ================= تقويم المهارة ================= */
+function vAssess(g, i) {
+  const L = curriculum[g - 1]?.[i]; if (!L) return vPath(g);
+  const pool = [...new Set([...L.practice, ...L.assessment])];
+  const qs = L.assessment.map(t => { const others = shuffle(pool.filter(x => x !== t)).slice(0, L.type === "letters" ? 3 : 2); const opts = shuffle([t, ...others]); return {say: t, opts, ans: opts.indexOf(t)}; });
+  return {html: `<div class="crumbs"><button class="back" data-go="skill-${g}-${i}">${ic("back")} العودة للتدريب</button></div>
+<div class="quiz"><p class="mute" style="margin:0">تقويم المهارة ${AR(i + 1)} · ${gName(g)}</p><h1>${esc(L.title)}</h1>
+<div class="card" id="qz"><p>سيُقرأ لك ${AR(qs.length)} ${L.type === "letters" ? "حروف" : "عناصر"}. اسمع جيدًا ثم اختر ما سمعته، وبعدها اكتب مهمة الكتابة.</p><button class="btn sun" id="st">ابدأ</button></div></div>`,
+  mount(el) {
+    const box = el.querySelector("#qz");
+    el.querySelector("#st").onclick = () => runQuiz(box, qs, res => {
+      const score = res.filter(r => r.ok).length;
+      writeStep(box, {task: L.task, onDone(text, _, paper) {
+        submit({type: "skill", ref: skillRef(g, i), title: L.title, score, max: qs.length, details: JSON.stringify({answers: res, paper: !!paper}), text});
+        const nk = i + 1 < curriculum[g - 1].length ? i + 1 : null;
+        box.innerHTML = resultBox({score, max: qs.length, title: L.title, model: L.model, again: `assess-${g}-${i}`,
+          next: nk != null ? `<button class="btn sun" data-go="skill-${g}-${nk}">المهارة التالية</button>` : `<button class="btn sun" data-go="path-${g}">مساري</button>`,
+          extra: paper ? `<p class="small mute">أخبر معلمتك أنك كتبت في الدفتر لتقيّمه.</p>` : ""});
+      }});
+    }, {grid: L.type === "letters"});
+  }};
+}
+
+/* ================= تحديد المستوى ================= */
+function vPlacement(g) {
+  g = g || S.student.grade; const G = grades[g - 1];
+  const qs = G.diagnostic.map(([q, o, a]) => ({q, opts: o, ans: a}));
+  return {html: `<div class="quiz">${gtabs(g, "placement")}
+<p class="mute" style="margin:0">تحديد المستوى · ${gName(g)}</p><h1>لنعرف من أين نبدأ</h1>
+<div class="card" id="qz"><p>ستة أسئلة في ثلاثة مجالات:</p><ul>${G.focus.map(f => `<li>${esc(f)}</li>`).join("")}</ul><p class="mute small">لا تقلق، هذا ليس امتحانًا. أجب بما تعرفه.</p><button class="btn sun" id="st">ابدأ الاختبار</button></div></div>`,
+  mount(el) {
+    const box = el.querySelector("#qz");
+    el.querySelector("#st").onclick = () => runQuiz(box, qs, res => {
+      const score = res.filter(r => r.ok).length;
+      const focus = [0, 1, 2].map(k => (res[k * 2].ok ? 1 : 0) + (res[k * 2 + 1].ok ? 1 : 0));
+      submit({type: "placement", ref: `g${g}-placement`, title: "تحديد المستوى", score, max: 6, details: JSON.stringify({answers: res, focus})});
+      const n = curriculum[g - 1].length;
+      let rec, go;
+      if (score >= 5) { rec = "مستواك ممتاز في مهارات هذا الصف. ابدأ من منتصف المسار وراجع ما تحتاجه."; go = `skill-${g}-${Math.floor(n / 2)}`; }
+      else if (score >= 3) { rec = "ابدأ من أول مهارات صفّك، وتدرّب على المجال الذي أخطأت فيه."; go = `skill-${g}-0`; }
+      else if (g > 1) { rec = "ننصحك بمراجعة مهارات الصف السابق أولًا لتقوية الأساس."; go = `path-${g - 1}`; }
+      else { rec = "ابدأ من المهارة الأولى خطوة خطوة."; go = `skill-1-0`; }
+      box.innerHTML = resultBox({score, max: 6, title: "تحديد المستوى · " + gName(g), again: `placement-${g}`,
+        next: `<button class="btn sun" data-go="${go}">ابدأ من هنا</button>`,
+        extra: `<div style="text-align:start" class="grid"><p style="font-weight:700;margin:0">${rec}</p>${G.focus.map((f, k) => `<div><div class="row small"><span class="sp">${esc(f)}</span><b>${AR(focus[k])} / ٢</b></div><div class="bar"><i style="width:${focus[k] * 50}%;background:${focus[k] === 2 ? "var(--mint)" : focus[k] === 1 ? "var(--sun)" : "var(--coral)"}"></i></div></div>`).join("")}</div>`});
+    });
+  }};
+}
+
+/* ================= القصص ================= */
+function gradeCards(base, sub) {
+  const g0 = S.student.grade;
+  return `<div class="grid g3">${grades.map((G, k) => { const ref = {story: `g${k + 1}-story`, dict: `g${k + 1}-dictation`}[base]; const a = latest(S.attempts.filter(x => x.ref === ref));
+    return `<button class="tile" data-go="${base}-${k + 1}" style="${k + 1 === g0 ? "border-color:var(--plum2)" : ""}"><span class="row"><span class="chip">${gName(k + 1)}</span>${k + 1 === g0 ? '<span class="chip wait">صفّي</span>' : ""}</span><b>${esc(sub(G))}</b><span class="row small mute">${a ? starHTML(starsOf(pct(a))) + " " + AR(a.score) + " من " + AR(a.max) : "لم تبدأ بعد"}</span></button>`; }).join("")}</div>`;
+}
+function vStories() {
+  return `<h1>القراءة والقصص</h1><p class="mute">اقرأ القصة واستمع إليها، ثم أجب عن الأسئلة، ورتّب الجملة، واكتب.</p>${gradeCards("story", G => G.title)}`;
+}
+function vStory(g) {
+  const G = grades[g - 1]; if (!G) return vStories();
+  const sents = G.story.split(/(?<=[.؟!])\s+/);
+  const qs = G.reading.map(([q, o, a]) => ({q, opts: o, ans: a}));
+  return {html: `<div class="crumbs"><button class="back" data-go="stories">${ic("back")} كل القصص</button></div>
+<div class="quiz"><p class="mute" style="margin:0">${gName(g)} · قصة</p><h1>${esc(G.title)}</h1>
+<div class="row" style="margin-bottom:10px"><button class="btn ghost sm" id="rall">${ic("speaker")} استمع إلى القصة</button><span class="small mute">أو اضغط على أي جملة</span></div>
+<div class="story" id="story">${sents.map(s => `<span data-s="${esc(s)}">${esc(s)}</span>`).join(" ")}</div>
+<div class="tip" style="margin:14px 0 20px;font-size:16px"><b>تلميح:</b> ${esc(G.readingTip)}</div>
+<div class="card" id="qz"><p>بعد أن تقرأ القصة: ${AR(qs.length)} أسئلة، ثم ترتيب جملة، ثم كتابة.</p><button class="btn sun" id="st">ابدأ الأسئلة</button></div></div>`,
+  mount(el) {
+    const spans = [...el.querySelectorAll("#story span")];
+    spans.forEach(s => s.onclick = () => { spans.forEach(x => x.classList.remove("on")); s.classList.add("on"); speak(s.dataset.s).then(() => s.classList.remove("on")); });
+    el.querySelector("#rall").onclick = e => speakAll(sents, e.currentTarget, k => spans.forEach((s, j) => s.classList.toggle("on", j === k)));
+    const box = el.querySelector("#qz");
+    el.querySelector("#st").onclick = () => runQuiz(box, qs, res => {
+      orderStep(box, G.order, G.solution, (okOrder, built) => {
+        writeStep(box, {task: G.writing, tip: G.writingTip, checks: G.checks, onDone(text, checks, paper) {
+          const score = res.filter(r => r.ok).length + (okOrder ? 1 : 0);
+          submit({type: "story", ref: `g${g}-story`, title: G.title, score, max: qs.length + 1, details: JSON.stringify({answers: res, order: {ok: okOrder, built}, checks, paper: !!paper}), text});
+          box.innerHTML = resultBox({score, max: qs.length + 1, title: "قصة " + G.title, model: G.sample, again: `story-${g}`, next: `<button class="btn sun" data-go="dict-${g}">إلى الإملاء</button>`});
+        }});
+      });
+    });
+  }};
+}
+function orderStep(el, words, sol, done) {
+  let picked = [];
+  const right = sol.map(k => words[k]).join(" ");
+  function draw() {
+    el.innerHTML = `<h2>رتّب الكلمات لتكوّن جملة</h2><p class="mute small">اضغط على الكلمات بالترتيب الصحيح. اضغط على كلمة في المربع لإعادتها.</p>
+<div class="slots" id="sl">${picked.map((k, j) => `<button class="wchip" data-j="${j}">${esc(words[k])}</button>`).join("") || '<span class="mute">…</span>'}</div>
+<div class="row" style="gap:8px">${words.map((w, k) => `<button class="wchip ${picked.includes(k) ? "used" : ""}" data-k="${k}">${esc(w)}</button>`).join("")}</div>
+<div id="of"></div><div class="row" style="margin-top:16px"><span class="sp"></span><button class="btn" id="chk" ${picked.length < words.length ? "disabled" : ""}>تحقّق</button></div>`;
+    el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { picked.push(+b.dataset.k); draw(); });
+    el.querySelectorAll("[data-j]").forEach(b => b.onclick = () => { picked.splice(+b.dataset.j, 1); draw(); });
+    el.querySelector("#chk").onclick = () => {
+      const built = picked.map(k => words[k]).join(" "), ok = built === right;
+      el.querySelector("#of").innerHTML = `<div class="fb ${ok ? "ok" : "no"}">${ok ? "جملة صحيحة!" : `الترتيب الصحيح: <span class="read">${esc(right)}</span>`}</div>`;
+      const b = el.querySelector("#chk"); b.textContent = "التالي"; b.onclick = () => done(ok, built);
+      el.querySelectorAll(".wchip").forEach(x => x.disabled = true);
+    };
+  }
+  draw();
+}
+
+/* ================= الإملاء ================= */
+function vDict() { return `<h1>الإملاء</h1><p class="mute">استمع إلى الكلمة واكتبها، ثم تحقّق من كتابتك.</p>${gradeCards("dict", G => G.words.join("، "))}`; }
+function vDictG(g) {
+  const G = grades[g - 1]; if (!G) return vDict();
+  return {html: `<div class="crumbs"><button class="back" data-go="dictation">${ic("back")} الإملاء</button></div>
+<div class="quiz"><p class="mute" style="margin:0">${gName(g)} · إملاء</p><h1>اسمع واكتب</h1>
+<div class="tip" style="margin-bottom:20px;font-size:17px"><button class="say" data-say="${esc(G.dictationTip)}" aria-label="استمع">${ic("speaker")}</button><p style="margin:0">${esc(G.dictationTip)}</p></div>
+<form class="card grid" id="df" style="gap:14px">${G.words.map((w, k) => `<div class="row"><button type="button" class="say" data-say="${esc(w)}" aria-label="استمع إلى الكلمة ${AR(k + 1)}">${ic("speaker")}</button><span class="chip">${AR(k + 1)}</span><input class="in-f read sp" style="font-size:24px" data-w="${k}" dir="rtl" autocomplete="off" aria-label="الكلمة ${AR(k + 1)}"><span data-r="${k}" style="width:auto"></span></div>`).join("")}
+<p class="small mute" style="margin:0">لا يلزم كتابة الحركات.</p><div class="row"><button class="btn sun">تحقّق</button></div></form><div id="dr"></div></div>`,
+  mount(el) {
+    el.querySelector("#df").onsubmit = e => {
+      e.preventDefault();
+      const answers = G.words.map((w, k) => { const typed = el.querySelector(`[data-w="${k}"]`).value; return {word: w, typed, ok: bare(typed) === bare(w)}; });
+      if (answers.every(a => !a.typed.trim())) { toast("اكتب الكلمات أولًا"); return; }
+      answers.forEach((a, k) => { const inp = el.querySelector(`[data-w="${k}"]`); inp.style.borderColor = a.ok ? "var(--mint)" : "var(--coral)"; inp.readOnly = true;
+        el.querySelector(`[data-r="${k}"]`).innerHTML = a.ok ? `<span class="chip ok">${ic("check")}</span>` : `<span class="chip low read" style="font-size:20px">${esc(a.word)}</span>`; });
+      const score = answers.filter(a => a.ok).length;
+      submit({type: "dictation", ref: `g${g}-dictation`, title: "إملاء " + gName(g), score, max: answers.length, details: JSON.stringify({answers})});
+      el.querySelector("#df button.btn").remove();
+      el.querySelector("#dr").innerHTML = resultBox({score, max: answers.length, title: "إملاء " + gName(g), again: `dict-${g}`, next: `<button class="btn sun" data-go="challenge">تحدي المهارات</button>`});
+    };
+  }};
+}
+
+/* ================= تحدي المهارات ================= */
+function vChal() {
+  return `<h1>تحدي المهارات</h1><p class="mute">اقرأ المقاطع الصوتية واجمعها، ثم اختر الكلمة الصحيحة.</p>
+<div class="grid g3">${foundational.map((F, k) => { const a = latest(S.attempts.filter(x => x.ref === "f" + k));
+  return `<button class="tile" data-go="chal-${k}"><span class="chip">${AR(k + 1)}</span><b>${esc(F.title)}</b><span class="row small mute">${a ? starHTML(starsOf(pct(a))) + " " + AR(a.score) + " من " + AR(a.max) : "لم تبدأ بعد"}</span></button>`; }).join("")}</div>`;
+}
+function vChalSet(k) {
+  const F = foundational[k]; if (!F) return vChal();
+  const qs = F.items.map(([w, syl, opts]) => ({syl, q: "ما الكلمة؟", opts, ans: opts.indexOf(w)}));
+  return {html: `<div class="crumbs"><button class="back" data-go="challenge">${ic("back")} التحديات</button></div>
+<div class="quiz"><p class="mute" style="margin:0">تحدي ${AR(k + 1)}</p><h1>${esc(F.title)}</h1>
+<div class="tip" style="margin-bottom:20px;font-size:17px"><button class="say" data-say="${esc(F.tip)}" aria-label="استمع">${ic("speaker")}</button><p style="margin:0">${esc(F.tip)}</p></div>
+<div class="card" id="qz"><button class="btn sun" id="st">ابدأ التحدي</button></div></div>`,
+  mount(el) {
+    const box = el.querySelector("#qz");
+    el.querySelector("#st").onclick = () => runQuiz(box, qs, res => {
+      const score = res.filter(r => r.ok).length;
+      submit({type: "challenge", ref: "f" + k, title: F.title, score, max: qs.length, details: JSON.stringify({answers: res})});
+      box.innerHTML = resultBox({score, max: qs.length, title: F.title, again: `chal-${k}`, next: k + 1 < foundational.length ? `<button class="btn sun" data-go="chal-${k + 1}">التحدي التالي</button>` : ""});
+    });
+  }};
+}
+
+/* ================= تقدّمي ================= */
+function vProgress() {
+  const g = S.student.grade, inf = myInfos(g), L = curriculum[g - 1];
+  const by = t => S.attempts.filter(a => a.type === t);
+  const sum = [["placement", "تحديد المستوى"], ["skill", "تقويم المهارات"], ["story", "القصص"], ["dictation", "الإملاء"], ["challenge", "التحدي"]].map(([t, l]) => { const xs = by(t); const p = xs.length ? Math.round(avg(xs.map(pct))) : null; return {l, n: xs.length, p}; });
+  const list = S.attempts.slice().sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  return `<h1>تقدّمي</h1><p class="mute">كل ما أنجزته، وملاحظات معلمتك على كتاباتك.</p>
+<div class="grid g4" style="margin-bottom:26px">${sum.map(s => `<div class="card"><b style="font-size:15px">${s.l}</b><div style="font:800 30px/1.2 var(--disp);color:var(--plum2)">${s.p == null ? "—" : AR(s.p) + "٪"}</div><div class="small mute">${AR(s.n)} محاولة</div>${s.p != null ? `<div class="bar" style="margin-top:8px"><i style="width:${s.p}%"></i></div>` : ""}</div>`).join("")}</div>
+<h2>مهارات ${gName(g)}</h2>
+<div class="card" style="margin-bottom:26px">${L.map((l, i) => `<div class="hbar"><span>${AR(i + 1)}. ${esc(l.title)}</span><div class="bar"><i style="width:${inf[i].p || 0}%;background:${inf[i].st === "ok" ? "var(--mint)" : inf[i].st === "mid" ? "var(--sun)" : "var(--coral)"}"></i></div><span class="small">${inf[i].p == null ? "—" : AR(inf[i].p) + "٪"}</span></div>`).join("")}</div>
+<h2>سجل نشاطاتي</h2>
+${list.length ? `<div class="grid" style="gap:10px">${list.slice(0, 40).map(a => { const r = J(a.review), rp = reviewPct(a);
+  return `<div class="card" style="padding:14px 18px"><div class="row"><div class="sp"><b>${esc(refInfo(a.ref).title)}</b><div class="small mute">${TYPE_NAMES[a.type] || ""} · ${fmtDate(a.ts)}</div></div>${starHTML(starsOf(pct(a)))}<span class="chip">${AR(a.score)} / ${AR(a.max)}</span>${a.text ? (rp == null ? '<span class="chip wait">بانتظار المعلمة</span>' : `<span class="chip ok">قيّمت معلمتك كتابتك ${AR(rp)}٪</span>`) : ""}</div>
+  ${r.note ? `<div class="fbk" style="margin-top:10px"><b>ملاحظة معلمتك:</b> ${esc(r.note)}</div>` : ""}</div>`; }).join("")}</div>` : `<div class="soft"><p>لم تبدأ بعد. ابدأ باختبار تحديد المستوى.</p><button class="btn" data-go="placement-${g}">ابدأ</button></div>`}`;
+}
+
+/* ================= المعلم ================= */
+async function loadT() {
+  try { S.tdata = await api({action: "teacherData", password: S.tpass}); return true; }
+  catch (e) { $("#app").innerHTML = `<div class="soft"><p class="err">${esc(e.message)}</p><button class="btn" id="rt">إعادة المحاولة</button> <button class="btn ghost" id="lo2">خروج</button></div>`; $("#rt").onclick = render; $("#lo2").onclick = logout; return false; }
+}
+const T = () => S.tdata;
+const attsOf = key => T().attempts.filter(a => a.key === key);
+function fStudents() { const f = S.tf; return T().students.filter(s => (!f.cls || s.cls === f.cls) && (!f.grade || Number(s.grade) === Number(f.grade))); }
+function summary(s) {
+  const at = attsOf(s.key), g = Number(s.grade) || 1, L = curriculum[g - 1];
+  const infos = L.map((_, i) => skillInfo(at, g, i));
+  const scored = at.filter(a => Number(a.max) > 0);
+  const pl = latest(at.filter(a => a.type === "placement" && a.ref === `g${g}-placement`));
+  const lastTs = at.reduce((m, a) => String(a.ts) > m ? String(a.ts) : m, String(s.lastSeen || ""));
+  return {s, g, at, infos, mastered: infos.filter(x => x.st === "ok").length, total: L.length, avg: scored.length ? Math.round(avg(scored.map(pct))) : null, pl, plp: pl ? pct(pl) : null, lastTs, pending: at.filter(a => a.text && reviewPct(a) == null).length};
+}
+function pendingList() { return T().attempts.filter(a => a.text && reviewPct(a) == null).sort((a, b) => String(a.ts).localeCompare(String(b.ts))); }
+const pChip = p => p == null ? '<span class="chip">—</span>' : `<span class="chip ${p >= 80 ? "ok" : p >= 50 ? "mid" : "low"}">${AR(p)}٪</span>`;
+function filters(showGrade = true) {
+  const cls = [...new Set(T().students.map(s => s.cls))].sort();
+  return `<div class="filters"><select class="in-f" id="fc" aria-label="الفصل"><option value="">كل الفصول</option>${cls.map(c => `<option ${S.tf.cls === c ? "selected" : ""} value="${esc(c)}">فصل ${esc(AR(c))}</option>`).join("")}</select>
+${showGrade ? `<select class="in-f" id="fg" aria-label="الصف"><option value="">كل الصفوف</option>${grades.map((_, k) => `<option ${Number(S.tf.grade) === k + 1 ? "selected" : ""} value="${k + 1}">${gName(k + 1)}</option>`).join("")}</select>` : ""}
+<button class="btn ghost sm" id="rf">${ic("refresh")} تحديث البيانات</button></div>`;
+}
+function bindFilters(el) {
+  const fc = el.querySelector("#fc"), fg = el.querySelector("#fg");
+  if (fc) fc.onchange = () => { S.tf.cls = fc.value; render(); };
+  if (fg) fg.onchange = () => { S.tf.grade = fg.value; render(); };
+  const rf = el.querySelector("#rf"); if (rf) rf.onclick = async () => { rf.disabled = true; if (await loadT()) { toast("تم التحديث"); render(); } };
+}
+function openStudent(key) { S.tsel = key; nav("teacher-student"); }
+
+function tHome() {
+  const studs = fStudents(), sums = studs.map(summary), keys = new Set(studs.map(s => s.key));
+  const at = T().attempts.filter(a => keys.has(a.key));
+  const week = Date.now() - 7 * 864e5;
+  const active = new Set(at.filter(a => new Date(a.ts).getTime() > week).map(a => a.key)).size;
+  const scored = at.filter(a => Number(a.max) > 0);
+  const avgAll = scored.length ? Math.round(avg(scored.map(pct))) : null;
+  const pend = pendingList().filter(a => keys.has(a.key)).length;
+  const need = sums.filter(x => (x.avg != null && x.avg < 60) || (x.plp != null && x.plp < 50)).sort((a, b) => (a.avg ?? 100) - (b.avg ?? 100));
+  const agg = {};
+  at.filter(a => a.type === "skill" || a.type === "observation").forEach(a => { (agg[a.ref] = agg[a.ref] || []).push(pct(a)); });
+  const weak = Object.entries(agg).map(([ref, ps]) => ({ref, p: Math.round(avg(ps)), n: ps.length})).sort((a, b) => a.p - b.p).slice(0, 7);
+  const recent = at.slice().sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 8);
+  return {html: `<div class="row"><div class="sp"><h1 style="margin:0">لوحة المعلم</h1><p class="mute">متابعة طلابك في «خطوات عربية»${DEMO ? " · وضع التجربة" : ""}</p></div>
+${DEMO && T().students.length < 4 ? `<button class="btn sun sm" id="seed">أضف بيانات تجريبية</button>` : ""}</div>
+${filters()}
+<div class="grid g4" style="margin-bottom:24px">
+<div class="kpi main"><b>${AR(studs.length)}</b><span>طالب مسجّل</span></div>
+<div class="kpi"><b>${AR(active)}</b><span>نشطون آخر ٧ أيام</span></div>
+<div class="kpi"><b>${avgAll == null ? "—" : AR(avgAll) + "٪"}</b><span>متوسط الدقة في التدريبات</span></div>
+<button class="kpi" data-go="teacher-reviews" style="border:0;text-align:start;cursor:pointer;${pend ? "background:var(--amberbg)" : ""}"><b>${AR(pend)}</b><span>كتابة بانتظار تقييمك</span></button>
+</div>
+${!studs.length ? `<div class="soft"><h3>لا يوجد طلاب بعد</h3><p>شارك رابط المنصة مع طلابك. يدخل كل طالب باسمه وفصله ورمز من أربعة أرقام، وتظهر نتائجه هنا.</p></div>` : `
+<div class="grid g2">
+<section class="card"><h3>طلاب يحتاجون متابعة</h3><p class="small mute">متوسطهم أقل من ٦٠٪ أو نتيجة تحديد المستوى أقل من النصف.</p>
+${need.length ? need.slice(0, 8).map(x => `<button class="row" data-k="${esc(x.s.key)}" style="width:100%;border:0;background:none;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;text-align:start"><span class="who" style="background:none;padding:0"><span class="av">${esc(x.s.name[0])}</span></span><span class="sp"><b>${esc(x.s.name)}</b><span class="small mute"> · فصل ${esc(AR(x.s.cls))}</span></span>${x.plp != null && x.plp < 50 ? '<span class="chip low">المستوى</span>' : ""}${pChip(x.avg)}</button>`).join("") : `<p class="chip ok">لا يوجد طلاب متعثرون حاليًا</p>`}</section>
+<section class="card"><h3>المهارات الأضعف</h3><p class="small mute">متوسط نتائج تقويم المهارات ورصدك.</p>
+${weak.length ? weak.map(w => { const r = refInfo(w.ref); return `<div class="hbar"><span class="small">${gName(r.g)} · ${esc(r.short)}</span><div class="bar"><i style="width:${w.p}%;background:${w.p >= 80 ? "var(--mint)" : w.p >= 50 ? "var(--sun)" : "var(--coral)"}"></i></div><b class="small">${AR(w.p)}٪</b></div>`; }).join("") : `<p class="mute">لا توجد نتائج مهارات بعد.</p>`}</section>
+</div>
+<section class="card" style="margin-top:16px"><h3>آخر النشاطات</h3><div class="scroll"><table class="stack"><thead><tr><th>الطالب</th><th>النشاط</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>
+${recent.map(a => `<tr class="click" data-k="${esc(a.key)}"><td><b>${esc(a.name)}</b> <span class="small mute">${esc(AR(a.cls))}</span></td><td>${esc(refInfo(a.ref).title)}</td><td>${pChip(pct(a))}${a.text && reviewPct(a) == null ? ' <span class="chip wait">كتابة</span>' : ""}</td><td class="small mute">${fmtDate(a.ts)}</td></tr>`).join("")}
+</tbody></table></div></section>`}`,
+  mount(el) {
+    bindFilters(el);
+    el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => openStudent(b.dataset.k));
+    const sd = el.querySelector("#seed"); if (sd) sd.onclick = async () => { seedDemo(); await loadT(); render(); toast("أُضيفت بيانات تجريبية"); };
+  }};
+}
+
+function csv(rows) { return "﻿" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n"); }
+function tStudents() {
+  const q = S.tq || "";
+  const sums = fStudents().filter(s => !q || s.name.includes(q)).map(summary).sort((a, b) => a.s.cls.localeCompare(b.s.cls) || a.s.name.localeCompare(b.s.name, "ar"));
+  return {html: `<h1>الطلاب</h1>${filters()}
+<div class="row" style="margin-bottom:14px"><input class="in-f sp" id="sq" placeholder="ابحث باسم الطالب" value="${esc(q)}" style="max-width:360px"><span class="sp"></span><button class="btn ghost sm" id="cp">نسخ النتائج (CSV)</button><button class="btn ghost sm" id="dl">تنزيل CSV</button></div>
+${sums.length ? `<div class="card" style="padding:6px 14px"><table class="stack"><thead><tr><th>الطالب</th><th>الفصل</th><th>الصف</th><th>تحديد المستوى</th><th>المهارات المتقنة</th><th>متوسط الدقة</th><th>آخر نشاط</th></tr></thead><tbody>
+${sums.map(x => `<tr class="click" data-k="${esc(x.s.key)}"><td><b>${esc(x.s.name)}</b>${x.pending ? ` <span class="chip wait">${AR(x.pending)} كتابة</span>` : ""}</td><td>${esc(AR(x.s.cls))}</td><td>${grades[x.g - 1].name}</td><td>${x.pl ? pChip(x.plp) : '<span class="chip">لم يؤدِّه</span>'}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:70px"><i style="width:${x.mastered / x.total * 100}%"></i></div><span class="small">${AR(x.mastered)}/${AR(x.total)}</span></div></td><td>${pChip(x.avg)}</td><td class="small mute">${x.lastTs ? fmtDate(x.lastTs) : "—"}</td></tr>`).join("")}
+</tbody></table></div>` : `<div class="soft"><p>لا يوجد طلاب في هذا الاختيار.</p></div>`}`,
+  mount(el) {
+    bindFilters(el);
+    const sq = el.querySelector("#sq"); sq.oninput = () => { S.tq = sq.value.trim(); clearTimeout(sq._t); sq._t = setTimeout(() => { render(); const n = $("#sq"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 350); };
+    el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => openStudent(b.dataset.k));
+    const keys = new Set(sums.map(x => x.s.key));
+    const data = () => csv([["الطالب", "الفصل", "الصف", "النوع", "النشاط", "الدرجة", "من", "النسبة", "الكتابة", "تقييم الكتابة٪", "ملاحظة المعلم", "التاريخ"]].concat(
+      T().attempts.filter(a => keys.has(a.key)).map(a => [a.name, a.cls, a.grade, TYPE_NAMES[a.type] || a.type, refInfo(a.ref).title, a.score, a.max, pct(a), a.text, reviewPct(a), J(a.review).note, a.ts])));
+    el.querySelector("#cp").onclick = async () => { try { await navigator.clipboard.writeText(data()); toast("نُسخت النتائج، الصقها في Excel أو Google Sheets"); } catch (e) { toast("تعذّر النسخ"); } };
+    el.querySelector("#dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data()], {type: "text/csv"})); a.download = "نتائج-خطوات-عربية.csv"; document.body.appendChild(a); a.click(); a.remove(); };
+  }};
+}
+
+function reviewCard(a, compact) {
+  const info = refInfo(a.ref), crit = info.criteria || basicCriteria, r = J(a.review);
+  const sc = r.scores || crit.map(() => null), done = reviewPct(a) != null;
+  return `<div class="card" data-id="${esc(a.id)}" style="margin-bottom:14px">
+<div class="row">${compact ? "" : `<span class="who" style="background:none;padding:0"><span class="av">${esc(String(a.name)[0])}</span></span><div class="sp"><b>${esc(a.name)}</b> <span class="small mute">· فصل ${esc(AR(a.cls))}</span></div>`}
+<div class="${compact ? "sp" : ""}"><span class="chip">${esc(info.title)}</span> <span class="small mute">${fmtDate(a.ts)}</span></div>${done ? '<span class="chip ok">قُيّمت</span>' : '<span class="chip wait">بانتظارك</span>'}</div>
+<p class="small" style="margin:12px 0 6px"><b>المهمة:</b> ${esc(info.task || "")}</p>
+<div class="ans">${esc(a.text)}</div>
+${info.model ? `<p class="small mute" style="margin:8px 0 0">النموذج: <span class="read" style="font-size:18px">${esc(info.model)}</span></p>` : ""}
+<div class="rub">${crit.map((c, k) => `<div class="r"><span>${esc(c)}</span><span class="seg" data-c="${k}">${["بحاجة إلى تدريب", "بمساعدة", "باستقلال"].map((l, v) => `<button type="button" data-v="${v}" class="${sc[k] === v ? "on" : ""}">${l}</button>`).join("")}</span></div>`).join("")}</div>
+<textarea class="in-f" data-note style="min-height:70px;font:16px/1.6 inherit" placeholder="ملاحظة للطالب (تظهر له في صفحته)">${esc(r.note || "")}</textarea>
+<div class="row" style="margin-top:10px"><span class="sp"></span><button class="btn sm" data-save>${done ? "تحديث التقييم" : "احفظ التقييم"}</button></div></div>`;
+}
+function bindReviews(el) {
+  el.querySelectorAll(".seg").forEach(s => s.querySelectorAll("button").forEach(b => b.onclick = () => { s.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on"); }));
+  el.querySelectorAll("[data-save]").forEach(b => b.onclick = async () => {
+    const card = b.closest("[data-id]"), id = card.dataset.id;
+    const scores = [...card.querySelectorAll(".seg")].map(s => { const on = s.querySelector(".on"); return on ? +on.dataset.v : null; });
+    if (scores.some(v => v == null)) { toast("اختر مستوى لكل معيار"); return; }
+    const review = {scores, note: card.querySelector("[data-note]").value.trim(), at: new Date().toISOString()};
+    b.disabled = true;
+    try { await api({action: "review", password: S.tpass, id, review}); const a = T().attempts.find(x => x.id === id); if (a) a.review = JSON.stringify(review); toast("حُفظ التقييم"); render(); }
+    catch (e) { toast(e.message); b.disabled = false; }
+  });
+}
+function tReviews() {
+  const keys = new Set(fStudents().map(s => s.key));
+  const pend = pendingList().filter(a => keys.has(a.key));
+  const done = T().attempts.filter(a => a.text && reviewPct(a) != null && keys.has(a.key)).sort((a, b) => String(J(b.review).at).localeCompare(String(J(a.review).at)));
+  return {html: `<h1>تقييم الكتابة</h1><p class="mute">اقرأ كتابة الطالب، وحدد مستواه في كل معيار، واكتب له ملاحظة قصيرة إن أردت.</p>${filters()}
+<div class="ttabs"><button id="tp" class="${S.showDone ? "" : "on"}">بانتظار التقييم <span class="cnt">${AR(pend.length)}</span></button><button id="td" class="${S.showDone ? "on" : ""}">تم تقييمها (${AR(done.length)})</button></div>
+${(S.showDone ? done : pend).map(a => reviewCard(a)).join("") || `<div class="soft"><p>${S.showDone ? "لم تقيّم أي كتابة بعد." : "لا توجد كتابات بانتظارك. أحسنت!"}</p></div>`}`,
+  mount(el) { bindFilters(el); el.querySelector("#tp").onclick = () => { S.showDone = false; render(); }; el.querySelector("#td").onclick = () => { S.showDone = true; render(); }; bindReviews(el); }};
+}
+
+function observeModal(s, g, i) {
+  const L = curriculum[g - 1][i];
+  modal(`<h2>رصد القراءة الجهرية</h2><p class="mute">${esc(s.name)} · المهارة ${AR(i + 1)}: ${esc(L.title)}</p><p class="small">يقرأ الطالب العناصر أمامك دون نموذج صوتي. درجتان للأداء المستقل، ودرجة بمساعدة، وصفر عند الحاجة إلى تدريب.</p>
+<div class="rub">${L.assessment.map((t, k) => `<div class="r"><span class="read" style="font-size:22px">${esc(t)}</span><span class="seg" data-c="${k}">${["تدريب", "بمساعدة", "باستقلال"].map((l, v) => `<button type="button" data-v="${v}">${l}</button>`).join("")}</span></div>`).join("")}</div>
+<textarea class="in-f" id="on" style="min-height:60px;font:16px inherit" placeholder="ملاحظة (اختياري)"></textarea>
+<div class="row" style="margin-top:12px"><button class="btn" id="os">احفظ الرصد</button><button class="btn ghost" data-close>إلغاء</button></div>`, (box, close) => {
+    box.querySelectorAll(".seg").forEach(sg => sg.querySelectorAll("button").forEach(b => b.onclick = () => { sg.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on"); }));
+    box.querySelector("#os").onclick = async () => {
+      const items = [...box.querySelectorAll(".seg")].map(sg => { const on = sg.querySelector(".on"); return on ? +on.dataset.v : null; });
+      if (items.some(v => v == null)) { toast("حدد مستوى كل عنصر"); return; }
+      const attempt = {id: uid(), ts: new Date().toISOString(), grade: g, type: "observation", ref: skillRef(g, i), title: L.title, score: items.reduce((a, b) => a + b, 0), max: items.length * 2, details: JSON.stringify({items, note: box.querySelector("#on").value.trim()}), text: ""};
+      try { await api({action: "teacherAdd", password: S.tpass, key: s.key, attempt}); T().attempts.push(Object.assign({}, attempt, {key: s.key, name: s.name, cls: s.cls, by: "teacher"})); close(); toast("حُفظ الرصد"); render(); }
+      catch (e) { toast(e.message); }
+    };
+  });
+}
+function tStudent() {
+  const s = T().students.find(x => x.key === S.tsel); if (!s) return tStudents();
+  const x = summary(s), g = x.g, L = curriculum[g - 1];
+  const plD = x.pl ? J(x.pl.details) : null;
+  const other = x.at.filter(a => a.type !== "skill" && a.type !== "observation").sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  const writing = x.at.filter(a => a.text).sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  return {html: `<div class="crumbs"><button class="back" data-go="teacher-students">${ic("back")} الطلاب</button></div>
+<div class="row"><span class="who" style="background:none;padding:0"><span class="av" style="width:56px;height:56px;font-size:24px">${esc(s.name[0])}</span></span><div class="sp"><h1 style="margin:0">${esc(s.name)}</h1><p class="mute" style="margin:0">فصل ${esc(AR(s.cls))} · ${gName(g)} · آخر نشاط ${x.lastTs ? fmtDate(x.lastTs) : "—"}</p></div><button class="btn ghost sm" id="rp">إعادة تعيين الرمز السري</button></div>
+<div class="grid g4" style="margin:20px 0">
+<div class="kpi main"><b>${AR(x.mastered)} / ${AR(x.total)}</b><span>مهارات متقنة</span></div>
+<div class="kpi"><b>${x.avg == null ? "—" : AR(x.avg) + "٪"}</b><span>متوسط الدقة</span></div>
+<div class="kpi"><b>${x.pl ? AR(x.pl.score) + " / ٦" : "—"}</b><span>تحديد المستوى</span></div>
+<div class="kpi"><b>${AR(x.at.length)}</b><span>نشاطًا أنجزه</span></div></div>
+${plD && plD.focus ? `<section class="card" style="margin-bottom:16px"><h3>نتيجة تحديد المستوى حسب المجال</h3>${grades[g - 1].focus.map((f, k) => `<div class="hbar"><span class="small">${esc(f)}</span><div class="bar"><i style="width:${plD.focus[k] * 50}%;background:${plD.focus[k] === 2 ? "var(--mint)" : plD.focus[k] === 1 ? "var(--sun)" : "var(--coral)"}"></i></div><b class="small">${AR(plD.focus[k])}/٢</b></div>`).join("")}</section>` : ""}
+<section class="card" style="margin-bottom:16px"><h3>مهارات ${gName(g)}</h3><p class="small mute">النسبة تجمع تقويم الطالب الآلي، وتقييمك لكتابته، ورصدك لقراءته الجهرية.</p>
+<table class="stack"><thead><tr><th>المهارة</th><th>الحالة</th><th>التقويم الآلي</th><th>الكتابة</th><th>رصد القراءة</th><th></th></tr></thead><tbody>
+${L.map((l, i) => { const f = x.infos[i]; return `<tr><td><b>${AR(i + 1)}.</b> ${esc(l.title)}</td><td>${stChip(f.st)}${f.p != null ? ` <span class="small mute">${AR(f.p)}٪</span>` : ""}</td><td>${f.auto ? `${AR(f.auto.score)}/${AR(f.auto.max)}${f.tries > 1 ? ` <span class="small mute">(${AR(f.tries)} محاولات)</span>` : ""}` : "—"}</td><td>${f.auto && f.auto.text ? (reviewPct(f.auto) == null ? '<span class="chip wait">بانتظارك</span>' : pChip(reviewPct(f.auto))) : f.auto && J(f.auto.details).paper ? '<span class="chip">في الدفتر</span>' : "—"}</td><td>${f.obs ? pChip(pct(f.obs)) : "—"}</td><td><button class="btn line sm" data-obs="${i}">رصد</button></td></tr>`; }).join("")}
+</tbody></table></section>
+${writing.length ? `<h2>كتابات الطالب</h2>${writing.map(a => reviewCard(a, true)).join("")}` : ""}
+${other.length ? `<section class="card"><h3>القصص والإملاء والتحديات</h3><table class="stack"><thead><tr><th>النشاط</th><th>النتيجة</th><th>التفاصيل</th><th>التاريخ</th></tr></thead><tbody>
+${other.map(a => { const d = J(a.details); const det = a.type === "dictation" && d.answers ? d.answers.map(v => `${v.ok ? "✓" : "✗"} ${esc(v.typed || "—")}`).join("، ") : d.answers ? d.answers.filter(v => !v.ok).length + " أخطاء" : ""; return `<tr><td>${esc(refInfo(a.ref).title)}</td><td>${pChip(pct(a))}</td><td class="small read">${a.type === "dictation" ? det : AR(det)}</td><td class="small mute">${fmtDate(a.ts)}</td></tr>`; }).join("")}
+</tbody></table></section>` : ""}`,
+  mount(el) {
+    el.querySelectorAll("[data-obs]").forEach(b => b.onclick = () => observeModal(s, g, +b.dataset.obs));
+    bindReviews(el);
+    el.querySelector("#rp").onclick = () => modal(`<h2>رمز سري جديد</h2><p class="mute">لـ ${esc(s.name)}. أخبر الطالب بالرمز الجديد.</p><input class="in-f pin" id="np" inputmode="numeric" maxlength="4"><div class="row" style="margin-top:12px"><button class="btn" id="ns">احفظ</button><button class="btn ghost" data-close>إلغاء</button></div>`, (box, close) => {
+      box.querySelector("#ns").onclick = async () => { const pin = toLatin(box.querySelector("#np").value); if (!/^\d{4}$/.test(pin)) { toast("أربعة أرقام"); return; }
+        try { await api({action: "resetPin", password: S.tpass, key: s.key, pin}); close(); toast("تم تغيير الرمز"); } catch (e) { toast(e.message); } };
+    });
+  }};
+}
+
+function tMatrix() {
+  const g = Number(S.tf.grade) || Number((fStudents()[0] || {}).grade) || 1, L = curriculum[g - 1];
+  const studs = T().students.filter(s => Number(s.grade) === g && (!S.tf.cls || s.cls === S.tf.cls)).sort((a, b) => a.name.localeCompare(b.name, "ar"));
+  const cell = p => p == null ? "c0" : p >= 80 ? "c3" : p >= 50 ? "c2" : "c1";
+  const colAvg = L.map((_, i) => { const ps = studs.map(s => skillInfo(attsOf(s.key), g, i).p).filter(p => p != null); return ps.length ? Math.round(avg(ps)) : null; });
+  return {html: `<h1>خريطة المهارات</h1><p class="mute">كل صف طالب وكل عمود مهارة. الأخضر أتقن، والأصفر يتطوّر، والأحمر يحتاج دعمًا، والرمادي لم يبدأ.</p>
+<div class="filters"><select class="in-f" id="fg2" aria-label="الصف">${grades.map((_, k) => `<option ${g === k + 1 ? "selected" : ""} value="${k + 1}">${gName(k + 1)}</option>`).join("")}</select>${filters(false).replace('<div class="filters">', "").replace(/<\/div>$/, "")}</div>
+${studs.length ? `<div class="card scroll"><table class="heat"><thead><tr><th></th>${L.map((l, i) => `<th title="${esc(l.title)}">${AR(i + 1)}</th>`).join("")}</tr></thead><tbody>
+${studs.map(s => `<tr><td class="nm"><button class="back" data-k="${esc(s.key)}" style="padding:0">${esc(s.name)}</button></td>${L.map((_, i) => { const p = skillInfo(attsOf(s.key), g, i).p; return `<td class="c ${cell(p)}" title="${esc(L[i].title)}">${p == null ? "" : AR(p)}</td>`; }).join("")}</tr>`).join("")}
+<tr><td class="nm mute">متوسط الفصل</td>${colAvg.map(p => `<td class="c ${cell(p)}">${p == null ? "" : AR(p)}</td>`).join("")}</tr></tbody></table></div>
+<section class="card" style="margin-top:16px"><h3>أسماء المهارات</h3><ol style="margin:0;padding-inline-start:0;list-style:none;columns:2 260px">${L.map((l, i) => `<li>${AR(i + 1)}. ${esc(l.title)}</li>`).join("")}</ol></section>` : `<div class="soft"><p>لا يوجد طلاب في ${gName(g)}${S.tf.cls ? " في هذا الفصل" : ""}.</p></div>`}`,
+  mount(el) { bindFilters(el); el.querySelector("#fg2").onchange = e => { S.tf.grade = e.target.value; render(); }; el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => openStudent(b.dataset.k)); }};
+}
+
+/* ================= الدليل ================= */
+function vGuide() {
+  const steps = [
+    ["أنشئ جدول البيانات", "افتح Google Sheets وأنشئ جدولًا جديدًا باسم «نتائج خطوات عربية». هذا الجدول يملكه حسابك فقط."],
+    ["أضف الكود", "من قائمة «الإضافات» اختر «Apps Script»، واحذف الموجود والصق محتوى ملف Code.gs كاملًا ثم احفظ."],
+    ["ضع كلمة مرور المعلم", "من «إعدادات المشروع» ← «خصائص النص البرمجي» أضف خاصية اسمها TEACHER_PASSWORD وقيمتها كلمة المرور التي تريدها."],
+    ["انشر تطبيق الويب", "اضغط «نشر» ← «عملية نشر جديدة» ← النوع «تطبيق ويب». اختر «التنفيذ باسم: أنا» و«من يمكنه الوصول: أي شخص»، ثم وافق على الأذونات وانسخ الرابط."],
+    ["اربط المنصة", "افتح ملف index.html وضع الرابط داخل API_URL في أول قسم الإعداد، ثم ارفع الملف إلى GitHub Pages أو أي استضافة."],
+    ["شارك الرابط", "يدخل الطالب باسمه وفصله ورمز من أربعة أرقام. تظهر نتائجه في لوحة المعلم وفي الجدول مباشرة."]
+  ];
+  return `<h1>دليل المعلم</h1><p class="mute">كيف تعمل المنصة، وكيف تربطها بجدول بياناتك.</p>
+<div class="grid g2" style="margin-bottom:26px">
+<section class="card"><h3>للطالب</h3><ol style="padding-inline-start:20px;margin:0"><li>يبدأ باختبار تحديد المستوى (٦ أسئلة).</li><li>يتدرّب على المهارة: يستمع ويقرأ ويتتبّع الحروف.</li><li>يؤدي التقويم: يستمع ويختار، ثم يكتب مهمة الكتابة.</li><li>يقرأ القصص ويجيب ويرتّب الجمل ويكتب.</li><li>يتدرّب على الإملاء وتحدي المقاطع.</li><li>يرى نتائجه وملاحظاتك في صفحة «تقدّمي».</li></ol></section>
+<section class="card"><h3>للمعلم</h3><ol style="padding-inline-start:20px;margin:0"><li>تابع «نظرة عامة» لمعرفة الطلاب المتعثرين والمهارات الأضعف.</li><li>قيّم الكتابات من «التقييمات» بثلاثة مستويات لكل معيار.</li><li>سجّل رصد القراءة الجهرية من صفحة كل طالب.</li><li>استخدم «خريطة المهارات» لتخطيط مجموعات الدعم.</li><li>انسخ النتائج أو نزّلها بصيغة CSV.</li></ol></section></div>
+<h2>ربط المنصة بـ Google Sheets</h2>
+<p class="mute">${DEMO ? "المنصة الآن في وضع التجربة: كل شيء يُحفظ في هذا المتصفح فقط. لتصل نتائج الطلاب من أجهزتهم إليك، اتبع هذه الخطوات مرة واحدة:" : "المنصة متصلة بجدول بياناتك."}</p>
+<div class="grid" style="gap:10px">${steps.map(([t, d], k) => `<div class="step" style="grid-template-columns:56px 1fr"><span class="n">${AR(k + 1)}</span><div><h3>${t}</h3><p class="mute" style="margin:0">${d}</p></div></div>`).join("")}</div>
+<p class="small mute" style="margin-top:16px">الأصوات تأتي من قارئ الشاشة في جهاز الطالب. للحصول على نطق عربي أوضح، استخدم Chrome أو Edge أو Safari على جهاز فيه صوت عربي.</p>`;
+}
+
+/* ================= بيانات تجريبية ================= */
+function seedDemo() {
+  const d = local.db();
+  const people = [["سارة أحمد", "3أ", 3], ["ليان خالد", "3أ", 3], ["هند فهد", "3أ", 3], ["نواف سعد", "3أ", 3], ["عمر علي", "1ب", 1], ["مها ناصر", "1ب", 1], ["سامي ماجد", "1ب", 1], ["جود عبدالله", "1ب", 1]];
+  const day = 864e5;
+  people.forEach(([name, cls, grade], n) => {
+    const key = local.key(name, cls); if (d.students.some(s => s.key === key)) return;
+    d.students.push({key, name, cls, grade, pin: "1234", created: new Date(Date.now() - 20 * day).toISOString(), lastSeen: new Date(Date.now() - n * day).toISOString()});
+    const lvl = [.9, .75, .45, .6, .85, .5, .3, .7][n];
+    const add = (o, back) => d.attempts.push(Object.assign({id: uid(), ts: new Date(Date.now() - back * day - n * 3600e3).toISOString(), key, name, cls, grade, review: "", by: "student", details: "{}", text: ""}, o));
+    const ps = Math.max(0, Math.min(6, Math.round(lvl * 6 + (Math.random() - .5))));
+    add({type: "placement", ref: `g${grade}-placement`, title: "تحديد المستوى", score: ps, max: 6, details: JSON.stringify({focus: [Math.min(2, Math.round(ps / 3)), Math.min(2, Math.round(ps / 3.2)), Math.min(2, Math.max(0, ps - 3))]})}, 14);
+    const L = curriculum[grade - 1], upto = Math.max(2, Math.round(lvl * 8));
+    for (let i = 0; i < Math.min(upto, L.length); i++) {
+      const sc = Math.max(0, Math.min(4, Math.round(lvl * 4 + (Math.random() - .4) * 1.6)));
+      const txt = i % 3 === 0 ? L[i].model.replace(/[ً-ْ]/g, "") : "";
+      const rev = txt && i < 3 && n % 2 === 0 ? JSON.stringify({scores: [lvl > .6 ? 2 : 1, lvl > .8 ? 2 : 1], note: lvl > .7 ? "أحسنت، كتابتك واضحة ومرتّبة." : "انتبه لاتجاه كتابة الحروف، وراجع الحركات.", at: new Date(Date.now() - (10 - i) * day).toISOString()}) : "";
+      add({type: "skill", ref: `g${grade}-s${i}`, title: L[i].title, score: sc, max: 4, text: txt, review: rev}, 13 - i);
+    }
+    const G = grades[grade - 1];
+    add({type: "dictation", ref: `g${grade}-dictation`, title: "إملاء", score: Math.round(lvl * 3), max: 3, details: JSON.stringify({answers: G.words.map((w, k) => ({word: w, typed: k < Math.round(lvl * 3) ? bare(w) : bare(w).slice(0, -1), ok: k < Math.round(lvl * 3)}))})}, 3);
+    if (n % 2) add({type: "story", ref: `g${grade}-story`, title: G.title, score: Math.round(lvl * 4), max: 4, text: G.sample.replace(/[ً-ْ]/g, "")}, 2);
+  });
+  local.save(d);
+}
+
+render();
+}
+
+</script>
+</body>
+</html>
